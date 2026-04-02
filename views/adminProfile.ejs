@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Profile</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Outfit', sans-serif; background: #f8f9fa; overflow-x: hidden; }
+    .card-custom { background: #fff; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); padding: 30px; border: none; }
+    .profile-img-lg { width: 120px; height: 120px; object-fit: cover; clip-path: inset(2px) !important; border-radius: 50%; border: 3px solid #eee; margin-bottom: 20px; }
+  </style>
+
+  <style>
+                        /* Professional Logo Global Style */
+    img[src*="logo.jpeg"] {
+      width: 50px !important;
+      height: 50px !important;
+      max-height: 50px !important;
+      border-radius: 12px !important;
+      background: #ffffff !important;
+      padding: 0 !important;
+      object-fit: cover !important;
+      border: 2px solid #ffffff !important;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15) !important;
+      outline: none !important;
+      clip-path: inset(1px) !important;
+    }
+  </style>
+</head>
+<body class="d-flex">
+  
+  <%- include('partials/adminSidebar', { activePage: 'profile' }) %>
+
+  <div class="flex-grow-1 d-flex flex-column" style="height: 100vh; overflow-y: auto;">
+    <%- include('partials/adminNavbar') %>
+    
+    <main class="p-5">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold m-0"><i class="bi bi-person-badge-fill me-2 text-primary"></i>Admin Profile</h2>
+      </div>
+
+      <% if (error) { %>
+        <div class="alert alert-danger" style="border-radius: 10px;"><%= error %></div>
+      <% } %>
+      <% if (success) { %>
+        <div class="alert alert-success" style="border-radius: 10px;"><%= success %></div>
+      <% } %>
+      
+      <div class="row g-4">
+        <!-- Update Info -->
+        <div class="col-md-6">
+          <div class="card-custom h-100">
+            <h4 class="fw-bold mb-4">Profile Information</h4>
+            
+            <!-- Hidden delete picture form -->
+            <form id="deletePicForm" action="/admin/profile/delete-pic" method="POST" class="d-none"></form>
+            
+            <form action="/admin/profile/update" method="POST" enctype="multipart/form-data" class="text-center">
+              
+              <div class="position-relative d-inline-block mb-4">
+                <div style="cursor: pointer;" onclick="document.getElementById('profilePicInput').click()">
+                  
+                  <% if (admin.profilePic && admin.profilePic.trim() !== '') { %>
+                    <img src="<%= admin.profilePic %>" class="profile-img-lg shadow-sm mb-0 bg-white" alt="Profile" id="profilePreview">
+                  <% } else { %>
+                    <div class="profile-img-lg shadow-sm mb-0 bg-light d-flex align-items-center justify-content-center text-muted" id="genericAvatar">
+                      <i class="bi bi-person-fill" style="font-size: 4rem;"></i>
+                    </div>
+                    <!-- Hidden preview for when they select a new image -->
+                    <img src="" class="profile-img-lg shadow-sm mb-0 bg-white d-none" alt="Profile" id="profilePreview">
+                  <% } %>
+
+                  <div class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column align-items-center justify-content-center text-white fw-bold" 
+                       style="background: rgba(0,0,0,0.5); border-radius: 50%; opacity: 0; transition: opacity 0.3s;"
+                       onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0'">
+                    <i class="bi bi-camera fs-3"></i>
+                    <small>Change</small>
+                  </div>
+                </div>
+                
+                <% if (admin.profilePic && admin.profilePic.trim() !== '') { %>
+                  <button type="button" class="position-absolute top-0 end-0 bg-danger text-white rounded-circle border-0 shadow d-flex align-items-center justify-content-center" 
+                          style="width: 28px; height: 28px; transform: translate(10%, 10%);" 
+                          onclick="document.getElementById('deletePicForm').submit();" title="Remove Avatar">
+                    <i class="bi bi-x fs-5"></i>
+                  </button>
+                <% } %>
+              </div>
+              
+              <!-- Hidden file input triggered by image click -->
+              <input type="file" name="profilePic" id="profilePicInput" class="d-none" accept="image/*" onchange="
+                const preview = document.getElementById('profilePreview');
+                const generic = document.getElementById('genericAvatar');
+                if (generic) generic.classList.add('d-none');
+                preview.classList.remove('d-none');
+                preview.src = window.URL.createObjectURL(this.files[0]);
+              ">
+
+              <div class="mb-3 text-start">
+                <label class="form-label text-muted small fw-medium">Admin Username</label>
+                <input type="text" name="username" class="form-control bg-light border-0 px-3 py-2" value="<%= admin.username %>" required>
+              </div>
+
+              <div class="mb-4 text-start">
+                <label class="form-label text-muted small fw-medium">Recovery Email</label>
+                <input type="email" name="email" class="form-control bg-light border-0 px-3 py-2" value="<%= admin.email || '' %>">
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100 py-2 shadow-sm" style="background: #222; border: none; border-radius: 8px;">Save Profile Changes</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Change Password -->
+        <div class="col-md-6">
+          <div class="card-custom h-100">
+            <h4 class="fw-bold mb-4">Security Settings</h4>
+            <p class="text-muted small mb-4">You can update your secure operating password directly here without utilizing the email recovery flow.</p>
+            
+            <form action="/admin/profile/change-password" method="POST">
+              <div class="mb-3">
+                <label class="form-label text-muted small fw-medium">Current Password</label>
+                <input type="password" name="currentPassword" class="form-control bg-light border-0 px-3 py-2" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label text-muted small fw-medium">New Password</label>
+                <input type="password" name="newPassword" class="form-control bg-light border-0 px-3 py-2" required minlength="6">
+              </div>
+              <div class="mb-4">
+                <label class="form-label text-muted small fw-medium">Confirm New Password</label>
+                <input type="password" name="confirmPassword" class="form-control bg-light border-0 px-3 py-2" required minlength="6">
+              </div>
+              <button type="submit" class="btn btn-danger shadow-sm w-100 py-2" style="border-radius: 8px;">Change Security Password</button>
+            </form>
+            
+            <div class="mt-5 border-top pt-4">
+               <h5 class="fw-bold text-danger mb-3"><i class="bi bi-shield-lock me-2"></i>Administrator Privileges</h5>
+               <p class="text-muted small">You are operating as the master controller of Root Millers. Maintaining your password securely and setting a valid recovery email natively prevents dashboard lockout.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

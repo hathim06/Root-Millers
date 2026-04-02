@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Share Your Success - Root Millers</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-red: #ff4d4d;
+      --accent-orange: #FF930F;
+      --dark-bg: #0d0d0d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      background: var(--dark-bg);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 🔹 Form Card */
+    .form-container {
+      max-width: 600px;
+      width: 100%;
+      margin: 80px auto;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 40px;
+      padding: 50px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+    }
+
+    .form-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+      text-align: center;
+      background: linear-gradient(135deg, #fff, #bbb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .form-subtitle {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 40px;
+      font-size: 1.1rem;
+    }
+
+    .form-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.4);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .form-control {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      color: white;
+      padding: 15px 25px;
+      font-size: 1.1rem;
+      transition: 0.3s;
+    }
+
+    .form-control:focus {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--primary-red);
+      box-shadow: 0 0 20px rgba(255, 77, 77, 0.15);
+      color: white;
+      outline: none;
+    }
+
+    /* 🔹 Upload Area */
+    .upload-area {
+      border: 2px dashed rgba(255, 255, 255, 0.1);
+      border-radius: 25px;
+      padding: 40px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: 0.3s;
+      overflow: hidden;
+    }
+
+    .upload-area:hover {
+      border-color: var(--primary-red);
+      background: rgba(255, 77, 77, 0.02);
+    }
+
+    #image-preview {
+      display: none;
+      width: 100%;
+      height: 250px;
+      object-fit: cover; clip-path: inset(2px) !important;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .upload-icon {
+      font-size: 3rem;
+      color: rgba(255, 255, 255, 0.2);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    /* 🔹 Button */
+    .btn-submit {
+      background: linear-gradient(135deg, var(--primary-red), var(--accent-orange));
+      color: white;
+      padding: 18px 40px;
+      border-radius: 25px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      width: 100%;
+      border: none;
+      margin-top: 30px;
+      transition: 0.3s;
+      box-shadow: 0 15px 35px rgba(255, 77, 77, 0.4);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 45px rgba(255, 77, 77, 0.5);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.5;
+      transform: none;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 30px;
+      color: rgba(255, 255, 255, 0.4);
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .back-link:hover {
+      color: var(--primary-red);
+    }
+
+    /* 🔹 Alerts */
+    .alert-success-custom {
+      background: rgba(25, 135, 84, 0.1);
+      border: 1px solid rgba(25, 135, 84, 0.3);
+      color: #2ecc71;
+      border-radius: 25px;
+      padding: 30px;
+      text-align: center;
+      display: none;
+    }
+
+    .alert-success-custom i { font-size: 3rem; margin-bottom: 15px; display: block; }
+
+    @media (max-width: 768px) {
+      .form-container { padding: 30px 20px; margin: 40px 15px; }
+      .form-title { font-size: 2rem; }
+    }
+  </style>
+
+  <style>
+                        /* Professional Logo Global Style */
+    img[src*="logo.jpeg"] {
+      width: 50px !important;
+      height: 50px !important;
+      max-height: 50px !important;
+      border-radius: 12px !important;
+      background: #ffffff !important;
+      padding: 0 !important;
+      object-fit: cover !important;
+      border: 2px solid #ffffff !important;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15) !important;
+      outline: none !important;
+      clip-path: inset(1px) !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container d-flex flex-column align-items-center justify-content-center" style="min-height: 100vh;">
+    <div class="mb-4">
+      <a href="/" class="text-white text-decoration-none fw-bold small">
+        <i class="bi bi-house-door me-1"></i> Back to Home
+      </a>
+    </div>
+    <div class="form-container mt-0">
+      
+      <% if (success) { %>
+        <div class="alert-success-custom d-block">
+          <i class="bi bi-check2-circle"></i>
+          <h3 class="fw-bold">Welcome to the Wall of Fame!</h3>
+          <p class="mb-4">Your winning story has been submitted. Once verified by our team, you'll be officially inducted into the Fifty Fest Wall of Fame!</p>
+          <a href="/winners" class="btn btn-outline-success rounded-pill px-5">Go to Wall of Fame</a>
+          <a href="/winners/submit" class="back-link">Submit another win</a>
+        </div>
+      <% } else { %>
+        <h1 class="form-title">Join the Wall of Fame</h1>
+        <p class="form-subtitle">Become a Winning Star! Share your photo and story to inspire the Root Millers community.</p>
+
+        <form action="/winners/submit" method="POST" enctype="multipart/form-data">
+          <div class="mb-4">
+            <label class="form-label">Your Name</label>
+            <input type="text" name="name" class="form-control" placeholder="e.g. John Doe" required>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label">Your Review / Story</label>
+            <textarea name="review" class="form-control" rows="4" placeholder="How did it feel to win? What are you using your voucher for?" required></textarea>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label">Winner Photo</label>
+            <div class="upload-area" id="drop-area" onclick="document.getElementById('photo-input').click()">
+              <input type="file" id="photo-input" name="photo" hidden accept="image/*" onchange="previewImage(this)">
+              <img id="image-preview" src="">
+              <div id="upload-prompt">
+                <i class="bi bi-cloud-arrow-up upload-icon"></i>
+                <h5 class="fw-bold m-0">Click to Upload</h5>
+                <p class="small text-muted mt-2">Upload your photo or voucher image</p>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit">Submit Your Success Story</button>
+
+          <a href="/winners" class="back-link">
+            <i class="bi bi-arrow-left me-2"></i> Back to Winners Circle
+          </a>
+        </form>
+      <% } %>
+
+    </div>
+  </div>
+
+  <script>
+    function previewImage(input) {
+      const prompt = document.getElementById('upload-prompt');
+      const preview = document.getElementById('image-preview');
+      
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          preview.src = e.target.result;
+          preview.style.display = 'block';
+          prompt.style.display = 'none';
+        }
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    // Add spinner to submit buttons on form submit globally
+    document.querySelectorAll('form').forEach(form => {
+      form.addEventListener('submit', function() {
+        const btn = this.querySelector('button[type="submit"]');
+        if(btn) {
+          btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Loading...`;
+          btn.classList.add('disabled');
+          // Important: we don't strictly set btn.disabled = true because some browsers might block form submission.
+          // The CSS class pointer-events-none handles the UX.
+          btn.style.pointerEvents = 'none';
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

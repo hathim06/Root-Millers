@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Root Millers — Win Amazing Gifts</title>
+  <meta name="description"
+    content="Join Root Millers and win amazing gifts, instant rewards, vouchers and more. Sign up for free today!">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    :root {
+      --red: #ff4d4d;
+      --orange: #ff930f;
+      --dark: #0d0d0d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    html,
+    body {
+      background: var(--dark);
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+      width: 100%;
+      position: relative;
+    }
+
+    /* ========================
+       NAVBAR
+    ======================== */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 18px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(13, 13, 13, 1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: 0.3s;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-brand img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      object-fit: cover; clip-path: inset(2px) !important;
+      background: white;
+    }
+
+    .nav-brand span {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: white;
+      letter-spacing: -0.3px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-nav {
+      padding: 10px 26px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn-nav-ghost {
+      color: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-nav-ghost:hover {
+      color: white;
+      border-color: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .btn-nav-primary {
+      background: linear-gradient(135deg, var(--red), var(--orange));
+      color: white;
+      box-shadow: 0 8px 20px rgba(255, 77, 77, 0.3);
+    }
+
+    .btn-nav-primary:hover {
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(255, 77, 77, 0.45);
+    }
+
+    .menu-btn {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      z-index: 1100;
+      position: relative;
+    }
+
+    .menu-btn span {
+      width: 25px;
+      height: 3px;
+      background: white;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    /* ========================
+       HERO SECTION
+    ======================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 20px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+
+
+
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 77, 77, 0.15);
+      border: 1px solid rgba(255, 77, 77, 0.3);
+      border-radius: 50px;
+      padding: 8px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ff8080;
+      margin-bottom: 30px;
+      animation: fadeInDown 0.8s ease-out both;
+    }
+
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--red);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(0.7);
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+      animation: fadeInDown 0.8s ease-out 0.1s both;
+    }
+
+    .hero-title .highlight {
+      background: linear-gradient(135deg, var(--red) 0%, var(--orange) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.7;
+      max-width: 580px;
+      margin: 0 auto 44px;
+      font-weight: 400;
+      animation: fadeInDown 0.8s ease-out 0.2s both;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--red), var(--orange));
+      color: white;
+      padding: 20px 50px;
+      border-radius: 60px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 20px 50px rgba(255, 77, 77, 0.4);
+      transition: 0.3s;
+      animation: fadeInUp 0.8s ease-out 0.35s both;
+      letter-spacing: 0.2px;
+    }
+
+    .hero-cta:hover {
+      color: white;
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 28px 60px rgba(255, 77, 77, 0.55);
+    }
+
+    .hero-cta i {
+      font-size: 1.2rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      margin-top: 60px;
+      animation: fadeInUp 0.8s ease-out 0.5s both;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: white;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.45);
+      font-weight: 500;
+    }
+
+    /* ========================
+       HOW IT WORKS SECTION
+    ======================== */
+    .how-section {
+      padding: 100px 20px;
+      background: #111;
+      position: relative;
+    }
+
+    .section-badge {
+      display: inline-block;
+      background: rgba(255, 77, 77, 0.12);
+      border: 1px solid rgba(255, 77, 77, 0.25);
+      color: #ff8080;
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 14px;
+    }
+
+    .section-sub {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 1.1rem;
+      max-width: 500px;
+      margin: 0 auto 70px;
+    }
+
+    .step-card-dark {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 28px;
+      padding: 48px 36px;
+      text-align: center;
+      transition: 0.4s;
+      position: relative;
+      height: 100%;
+    }
+
+    .step-card-dark:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 77, 77, 0.3);
+      transform: translateY(-8px);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .step-num-dark {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, var(--red), var(--orange));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.3rem;
+      margin: 0 auto 20px;
+      box-shadow: 0 10px 25px rgba(255, 77, 77, 0.35);
+    }
+
+    .step-emoji-big {
+      font-size: 3.5rem;
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .step-card-dark h4 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: white;
+    }
+
+    .step-card-dark p {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    /* Connector line between steps (desktop) */
+    .steps-row {
+      position: relative;
+    }
+
+    /* ========================
+       CTA BOTTOM BANNER
+    ======================== */
+    .cta-banner {
+      padding: 100px 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #1a0000 0%, #0d0d0d 50%, #1a0800 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255, 77, 77, 0.12) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .cta-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .cta-sub {
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 1.1rem;
+      margin-bottom: 44px;
+      position: relative;
+    }
+
+    /* ========================
+       FOOTER
+    ======================== */
+    footer {
+      padding: 30px 60px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--dark);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer p {
+      color: rgba(255, 255, 255, 0.35);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.4);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* ========================
+       ANIMATIONS
+    ======================== */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-25px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ========================
+       RESPONSIVE — ALL DEVICES
+    ======================== */
+
+    /* Tablet (max 991px) */
+    @media (max-width: 991px) {
+      .menu-btn {
+        display: flex;
+      }
+
+      .nav-actions {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        height: 100vh;
+        background: rgba(13, 13, 13, 0.98);
+        backdrop-filter: blur(20px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        transition: 0.5s cubic-bezier(0.77, 0.2, 0.05, 1.0);
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .nav-actions.active {
+        right: 0;
+      }
+
+      .nav-actions .btn-nav {
+        margin: 15px 0;
+      }
+
+      .top-nav {
+        padding: 14px 20px;
+      }
+
+      .hero {
+        padding: 100px 20px 60px;
+      }
+
+      .hero-stats {
+        gap: 24px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .stat-num {
+        font-size: 1.6rem;
+      }
+
+      .how-section {
+        padding: 70px 16px;
+      }
+
+      .section-sub {
+        font-size: 1rem;
+        margin-bottom: 50px;
+      }
+
+      .step-card-dark {
+        padding: 36px 24px;
+      }
+
+      .cta-banner {
+        padding: 70px 20px;
+      }
+
+      footer {
+        padding: 20px 24px;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 14px;
+      }
+
+      .footer-links {
+        justify-content: center;
+        gap: 20px;
+      }
+    }
+
+    /* Mobile (max 576px) */
+    @media (max-width: 576px) {
+      .nav-actions {
+        width: 100%;
+      }
+
+      .top-nav {
+        padding: 12px 16px;
+      }
+
+      .nav-brand span {
+        font-size: 1rem;
+      }
+
+      .nav-brand img {
+        width: 34px;
+        height: 34px;
+      }
+
+      .btn-nav-primary {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+      }
+
+      .hero {
+        padding: 95px 16px 50px;
+        text-align: center;
+      }
+
+      .hero-badge {
+        font-size: 0.78rem;
+        padding: 7px 14px;
+      }
+
+      .hero-title {
+        font-size: 2.4rem;
+        letter-spacing: -1px;
+      }
+
+      .hero-subtitle {
+        font-size: 0.97rem;
+        margin-bottom: 32px;
+      }
+
+      .hero-cta {
+        padding: 16px 32px;
+        font-size: 1rem;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero-stats {
+        gap: 16px;
+        margin-top: 40px;
+      }
+
+      .stat-num {
+        font-size: 1.4rem;
+      }
+
+      .stat-label {
+        font-size: 0.78rem;
+      }
+
+      .section-title {
+        font-size: 1.9rem;
+      }
+
+      .step-card-dark {
+        padding: 32px 20px;
+        border-radius: 20px;
+      }
+
+      .step-emoji-big {
+        font-size: 2.5rem;
+      }
+
+      .step-num-dark {
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+      }
+
+      .cta-title {
+        font-size: 1.8rem;
+      }
+
+      .cta-sub {
+        font-size: 1rem;
+      }
+    }
+
+    /* Mobile Small (max 380px — iPhone SE, Galaxy A series, etc.) */
+    @media (max-width: 380px) {
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .hero-cta {
+        font-size: 0.9rem;
+        padding: 14px 24px;
+      }
+
+      .hero-stats {
+        gap: 10px;
+      }
+
+      .stat-num {
+        font-size: 1.2rem;
+      }
+
+      .stat-label {
+        font-size: 0.72rem;
+      }
+
+      .section-badge {
+        font-size: 0.78rem;
+      }
+
+      .section-title {
+        font-size: 1.65rem;
+      }
+
+      .cta-title {
+        font-size: 1.5rem;
+      }
+
+      footer {
+        padding: 16px;
+      }
+
+      .footer-links {
+        gap: 14px;
+      }
+
+      .footer-links a {
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+
+  <style>
+                        /* Professional Logo Global Style */
+    img[src*="logo.jpeg"] {
+      width: 50px !important;
+      height: 50px !important;
+      max-height: 50px !important;
+      border-radius: 12px !important;
+      background: #ffffff !important;
+      padding: 0 !important;
+      object-fit: cover !important;
+      border: 2px solid #ffffff !important;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15) !important;
+      outline: none !important;
+      clip-path: inset(1px) !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ✅ Top Navbar -->
+  <nav class="top-nav">
+    <a class="nav-brand" href="/">
+      <img src="/images/logo.jpeg" alt="Root Millers Logo">
+      <span>Root Millers</span>
+    </a>
+    <div class="menu-btn d-lg-none" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="nav-actions" id="navActions">
+      <a href="/raffle-tickets" class="btn-nav btn-nav-ghost">🎟️ Raffle Tickets</a>
+      <a href="/loyalty-points" class="btn-nav btn-nav-ghost">Collect Loyalty Points</a>
+      <a href="/form" class="btn-nav btn-nav-primary">Join Free →</a>
+    </div>
+  </nav>
+
+  <!-- ✅ Hero Section -->
+  <section class="hero">
+    <!-- Background orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        🎉 The 50 Fest is Live — Limited Spots!
+      </div>
+
+      <h1 class="hero-title">
+        Win <span class="highlight">Amazing</span><br>
+        Gifts &amp; Rewards
+      </h1>
+
+      <p class="hero-subtitle">
+        Join Root Millers' exclusive rewards program and unlock instant prizes, lucky draw entries, hidden vouchers, and
+        premium gifts — every time you shop.
+      </p>
+
+      <a href="/form" class="hero-cta">
+        <i class="bi bi-lightning-charge-fill"></i>
+        Claim Your Rewards Now
+      </a>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">10k+</span>
+          <span class="stat-label">Happy Members</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">500+</span>
+          <span class="stat-label">Weekly Prizes</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">Free</span>
+          <span class="stat-label">Sign Up</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ How it Works Section -->
+  <section class="how-section">
+    <div class="container text-center">
+      <div class="section-badge">How it Works</div>
+      <h2 class="section-title">Three steps to winning</h2>
+      <p class="section-sub">Join our community, shop smart, and unlock rewards automatically.</p>
+
+      <div class="row g-4 steps-row">
+        <div class="col-md-4">
+          <div class="step-card-dark">
+            <div class="step-num-dark">1</div>
+            <span class="step-emoji-big">👤</span>
+            <h4>Quick Join</h4>
+            <p>Sign up with your name, phone number, and postcode. It's completely free and takes under 30 seconds.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="step-card-dark">
+            <div class="step-num-dark">2</div>
+            <span class="step-emoji-big">🛒</span>
+            <h4>Smart Shop</h4>
+            <p>Shop your favorite essentials at Root Millers. Every purchase unlocks new rewards and lucky draw entries.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="step-card-dark">
+            <div class="step-num-dark">3</div>
+            <span class="step-emoji-big">🎁</span>
+            <h4>Win Big</h4>
+            <p>Claim instant rewards, reveal hidden vouchers, and enter the weekly Sunday lucky draw for mega prizes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ Bottom CTA -->
+  <section class="cta-banner">
+    <div class="container" style="position: relative; z-index: 1;">
+      <h2 class="cta-title">Ready to start winning?</h2>
+      <p class="cta-sub">Join thousands of members already claiming rewards every week.</p>
+      <a href="/form" class="hero-cta" style="font-size: 1.05rem; padding: 18px 44px;">
+        <i class="bi bi-person-plus-fill"></i>
+        Sign Up for Free
+      </a>
+    </div>
+  </section>
+
+  <!-- 🔹 Winners Circle (Reviews) Section - Public View -->
+  <% if (winners && winners.length> 0) { %>
+    <div id="winners-reviews" class="container mt-5 pt-5 mb-5 pb-5">
+      <div class="text-center mb-5">
+        <div class="section-badge">Success Stories</div>
+        <h2 class="section-title">Root Millers Winners Circle</h2>
+        <p class="text-muted fs-5">Real stories from our lucky community winners. You could be next!</p>
+      </div>
+
+      <!-- Review Carousel -->
+      <div id="reviewCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-pause="false">
+        <div class="carousel-inner">
+          <% for(let i=0; i < winners.length; i +=3) { %>
+            <div class="carousel-item <%= i === 0 ? 'active' : '' %>">
+              <div class="row g-4 px-2">
+                <% winners.slice(i, i + 3).forEach(function(winner) { %>
+                  <div class="col-md-4">
+                    <div class="step-card-dark p-4 h-100 text-center d-flex flex-column" style="border-radius: 30px;">
+                      <div class="mb-3 mx-auto"
+                        style="width: 100px; height: 100px; border-radius: 50%; overflow: hidden; border: 3px solid var(--red);">
+                        <img src="<%= winner.photoUrl %>" class="w-100 h-100" style="object-fit: cover; clip-path: inset(2px) !important;">
+                      </div>
+                      <h4 class="fw-bold mb-2">
+                        <%= winner.name %>
+                      </h4>
+                      <div class="mb-2" style="color: #FFC107;">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                          class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                      </div>
+                      <p class="text-muted italic flex-grow-1" style="font-style: italic; font-size: 1.05rem;">"<%=
+                          winner.review %>"</p>
+                      <div class="text-secondary small mt-3">Verified Winner</div>
+                    </div>
+                  </div>
+                  <% }) %>
+              </div>
+            </div>
+            <% } %>
+        </div>
+        <% if (winners.length> 3) { %>
+          <button class="carousel-control-prev" type="button" data-bs-target="#reviewCarousel" data-bs-slide="prev"
+            style="width: 5%; filter: invert(1);">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#reviewCarousel" data-bs-slide="next"
+            style="width: 5%; filter: invert(1);">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+          <% } %>
+      </div>
+
+      <div class="text-center mt-5">
+        <a href="/winners" class="btn btn-outline-danger px-5 py-3 rounded-pill fw-bold">View All 100+ Stories</a>
+      </div>
+    </div>
+    <% } %>
+
+      <!-- ✅ Footer -->
+      <footer>
+        <p>&copy; 2026 Root Millers. All rights reserved.</p>
+        <div class="footer-links mb-3">
+          <a href="/winners">Winners Circle</a>
+          <a href="/contact">Contact</a>
+          <a href="/team">Our Team</a>
+          <a href="/form">Join Now</a>
+        </div>
+        <div class="footer-socials">
+          <a href="<%= settings.facebook %>" target="_blank" style="color: white; margin: 0 10px; font-size: 1.2rem; opacity: 0.7;"><i class="bi bi-facebook"></i></a>
+          <a href="<%= settings.instagram %>" target="_blank" style="color: white; margin: 0 10px; font-size: 1.2rem; opacity: 0.7;"><i class="bi bi-instagram"></i></a>
+          <a href="<%= settings.twitter %>" target="_blank" style="color: white; margin: 0 10px; font-size: 1.2rem; opacity: 0.7;"><i class="bi bi-twitter-x"></i></a>
+          <a href="<%= settings.linkedin %>" target="_blank" style="color: white; margin: 0 10px; font-size: 1.2rem; opacity: 0.7;"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </footer>
+
+      <script>
+    function toggleMenu() {
+      const nav = document.getElementById('navActions');
+      const menuBtn = document.querySelector('.menu-btn');
+      nav.classList.toggle('active');
+
+      const spans = menuBtn.querySelectorAll('span');
+      if (nav.classList.contains('active')) {
+        spans[0].style.transform = 'rotate(45deg) translate(6px, 6px)';
+        spans[1].style.opacity = '0';
+        spans[2].style.transform = 'rotate(-45deg) translate(6px, -7px)';
+      } else {
+        spans[0].style.transform = 'none';
+        spans[1].style.opacity = '1';
+        spans[2].style.transform = 'none';
+      }
+    }
+
+    // Add spinner to submit buttons on form submit
+    document.querySelectorAll('form').forEach(form => {
+      form.addEventListener('submit', function() {
+        const btn = this.querySelector('button[type="submit"]');
+        if(btn) {
+          btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Loading...`;
+          btn.style.pointerEvents = 'none';
+          btn.style.opacity = '0.7';
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

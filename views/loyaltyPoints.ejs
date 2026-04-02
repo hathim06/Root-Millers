@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earn Loyalty Points - Root Millers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --red: #ff4d4d;
+            --orange: #ff930f;
+            --dark: #0d0d0d;
+        }
+
+        html,
+        body {
+            background: var(--dark);
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Navbar styles to match landing.ejs */
+        .top-nav {
+            padding: 18px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(13, 13, 13, 1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-brand img {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            object-fit: cover; clip-path: inset(2px) !important;
+            border: 2px solid rgba(255, 77, 77, 0.4);
+        }
+
+        .nav-brand span {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-nav-primary {
+            background: linear-gradient(135deg, var(--red), var(--orange));
+            color: white;
+            padding: 10px 26px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 8px 20px rgba(255, 77, 77, 0.3);
+        }
+
+        .btn-nav-primary:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(255, 77, 77, 0.45);
+        }
+
+        .menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1100;
+            position: relative;
+        }
+
+        .menu-btn span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        /* Main Layout */
+        .main-content {
+            flex: 1;
+            padding: 80px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+
+
+        .loyalty-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--red) 0%, var(--orange) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .instruction-text {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.65);
+            max-width: 650px;
+            margin-bottom: 50px;
+            line-height: 1.7;
+        }
+
+        /* Image Display Section */
+        .image-container {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            padding: 20px;
+            margin-bottom: 60px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 5;
+            transition: 0.4s;
+        }
+
+        .image-container:hover {
+            border-color: rgba(255, 77, 77, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .image-container img {
+            width: 100%;
+            border-radius: 20px;
+            object-fit: contain;
+            /* Give it a min-height in case they upload a tiny image */
+            min-height: 200px;
+            max-height: 600px;
+        }
+
+        /* Steps */
+        .steps-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1100px;
+            width: 100%;
+            z-index: 5;
+            position: relative;
+        }
+
+        .step-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px 30px;
+            flex: 1;
+            min-width: 300px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .step-box:hover {
+            border-color: rgba(255, 77, 77, 0.4);
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .step-box h3 {
+            font-weight: 700;
+            font-size: 1.35rem;
+            color: white;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon-wrap {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 77, 77, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--red);
+            font-size: 1.3rem;
+        }
+
+        .step-box p {
+            color: rgba(255, 255, 255, 0.55);
+            margin: 0;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        footer {
+            padding: 30px 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(13, 13, 13, 0.9);
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Tablet */
+        @media (max-width: 991px) {
+            .menu-btn {
+                display: flex;
+            }
+
+            .top-nav {
+                padding: 14px 20px;
+            }
+
+            .steps-container {
+                flex-direction: column;
+            }
+
+            footer {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .nav-actions {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                height: 100vh;
+                background: rgba(13, 13, 13, 1);
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+                transition: 0.5s cubic-bezier(0.77, 0.2, 0.05, 1.0);
+                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+            }
+
+            .nav-actions.active {
+                right: 0;
+            }
+
+            .nav-actions a {
+                display: block !important;
+                margin: 15px 0 !important;
+                font-size: 1.3rem;
+            }
+
+
+        }
+
+        /* Mobile */
+        @media (max-width: 576px) {
+            .nav-actions {
+                width: 100%;
+            }
+        }
+    </style>
+
+  <style>
+                        /* Professional Logo Global Style */
+    img[src*="logo.jpeg"] {
+      width: 50px !important;
+      height: 50px !important;
+      max-height: 50px !important;
+      border-radius: 12px !important;
+      background: #ffffff !important;
+      padding: 0 !important;
+      object-fit: cover !important;
+      border: 2px solid #ffffff !important;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15) !important;
+      outline: none !important;
+      clip-path: inset(1px) !important;
+    }
+  </style>
+</head>
+
+<body>
+    <!-- Top Navbar -->
+
+    <nav class="top-nav">
+        <a class="nav-brand" href="/">
+            <img src="/images/logo.jpeg" alt="Root Millers Logo">
+            <span>Root Millers</span>
+        </a>
+        <div class="menu-btn d-lg-none" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="nav-actions" id="navActions">
+
+            <a href="/" class="text-white text-decoration-none mx-3">Home</a>
+            <a href="/team" class="text-white text-decoration-none mx-3">Our Team</a>
+            <a href="/contact" class="text-white text-decoration-none mx-3">Contact</a>
+            <a href="/loyalty-points" class="text-white text-decoration-none mx-3">Loyalty points</a>
+            <a href="/raffle-tickets" class="text-white text-decoration-none mx-3">🎟️ Raffle Tickets</a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <h1 class="loyalty-title">Join the Root Loyalty Club</h1>
+        <p class="instruction-text fw-bold" style="color: var(--red); font-size: 1.5rem;">
+            Start your journey with 500 FREE Points!
+        </p>
+        <p class="instruction-text">
+            We believe in rewarding our community. Become a member today and stack up your rewards before you even make your first purchase. Here is how you can claim your initial 500 points:
+        </p>
+
+        <!-- Steps to 500 Points -->
+        <h2 class="section-title mb-4">How to Build Your 500 Point Bonus</h2>
+        <div class="steps-container mb-5">
+            <div class="step-box">
+                <h3>
+                    <div class="icon-wrap"><i class="bi bi-person-plus-fill"></i></div>
+                    Step 1: Become a Member (+50 Points)
+                </h3>
+                <p>Simply sign up for a Root Loyalty account in-store or online to get started.</p>
+            </div>
+            <div class="step-box">
+                <h3>
+                    <div class="icon-wrap"><i class="bi bi-whatsapp"></i></div>
+                    Step 2: Join Our Official Channel (+100 Points)
+                </h3>
+                <p>Stay updated with our "Crazy Offers" by joining our WhatsApp/Telegram channel.</p>
+            </div>
+            <div class="step-box">
+                <h3>
+                    <div class="icon-wrap"><i class="bi bi-instagram"></i></div>
+                    Step 3: Follow Us on Instagram (+150 Points)
+                </h3>
+                <p>Join our community on Instagram for daily updates, winner announcements, and festival highlights.</p>
+            </div>
+            <div class="step-box">
+                <h3>
+                    <div class="icon-wrap"><i class="bi bi-laptop"></i></div>
+                    Step 4: Register on Our Website (+200 Points)
+                </h3>
+                <p>Create your official profile on our website to unlock exclusive digital vouchers and track your rewards.</p>
+            </div>
+        </div>
+
+        <!-- Why Join Section -->
+        <div class="container text-start mb-5" style="max-width: 800px; background: rgba(255,255,255,0.02); padding: 40px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.05);">
+            <h2 class="fw-bold mb-4 text-center">Why Join Root Loyalty?</h2>
+            <ul class="list-unstyled">
+                <li class="mb-4 d-flex gap-3">
+                    <i class="bi bi-check-circle-fill text-success fs-4"></i>
+                    <div>
+                        <h5 class="fw-bold m-0 text-white">Instant Rewards</h5>
+                        <p class="text-muted m-0">Turn your social follows into real-world savings.</p>
+                    </div>
+                </li>
+                <li class="mb-4 d-flex gap-3">
+                    <i class="bi bi-check-circle-fill text-success fs-4"></i>
+                    <div>
+                        <h5 class="fw-bold m-0 text-white">The Fifty Fest Perks</h5>
+                        <p class="text-muted m-0">Return your stamped restaurant cards to earn an additional 100 points per visit!</p>
+                    </div>
+                </li>
+                <li class="mb-4 d-flex gap-3">
+                    <i class="bi bi-check-circle-fill text-success fs-4"></i>
+                    <div>
+                        <h5 class="fw-bold m-0 text-white">Exclusive Access</h5>
+                        <p class="text-muted m-0">Members get first priority on "Hidden Vouchers" and special flash sales between 3:00 PM and 10:00 PM.</p>
+                    </div>
+                </li>
+                <li class="mb-4 d-flex gap-3">
+                    <i class="bi bi-check-circle-fill text-success fs-4"></i>
+                    <div>
+                        <h5 class="fw-bold m-0 text-white">Easy Redemption</h5>
+                        <p class="text-muted m-0">Use your points to save on groceries, vegetables, and special gift items in-store.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="mt-4 mb-5 d-flex flex-column align-items-center">
+            <h3 class="fw-bold mb-4">Ready to start?</h3>
+            <a href="/form" class="btn-nav-primary px-5 py-3 fs-5 w-auto" style="min-width: 280px;">Sign Up & Claim My 500 Points</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Root Millers. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('navActions');
+            const menuBtn = document.querySelector('.menu-btn');
+            nav.classList.toggle('active');
+
+            const spans = menuBtn.querySelectorAll('span');
+            if (nav.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(6px, 6px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(6px, -7px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        }
+
+
+    </script>
+</body>
+
+</html>

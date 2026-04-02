@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Instant Rewards Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Outfit', sans-serif; background: #f8f9fa; }
+    .table-container { background: #fff; border-radius: 15px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); padding: 25px; }
+    .media-preview { width: 100px; height: 100px; object-fit: cover; clip-path: inset(2px) !important; border-radius: 10px; border: 1px solid #eee; background: #000; }
+  </style>
+
+  <style>
+                        /* Professional Logo Global Style */
+    img[src*="logo.jpeg"] {
+      width: 50px !important;
+      height: 50px !important;
+      max-height: 50px !important;
+      border-radius: 12px !important;
+      background: #ffffff !important;
+      padding: 0 !important;
+      object-fit: cover !important;
+      border: 2px solid #ffffff !important;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15) !important;
+      outline: none !important;
+      clip-path: inset(1px) !important;
+    }
+  </style>
+</head>
+
+<body class="d-flex">
+  <%- include('partials/adminSidebar', { activePage: 'instantRewards' }) %>
+    <div class="flex-grow-1 d-flex flex-column" style="height: 100vh; overflow-y: auto;">
+      <%- include('partials/adminNavbar') %>
+        <main class="p-5">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h2 class="fw-bold m-0">Instant Rewards Management</h2>
+              <p class="text-muted">Manage the rewards given for meeting specific spend requirements.</p>
+            </div>
+            <button class="btn btn-dark px-4" data-bs-toggle="modal" data-bs-target="#addProductModal">
+              <i class="bi bi-cloud-arrow-up me-2"></i> Add Reward
+            </button>
+          </div>
+
+          <div class="table-container">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Media</th>
+                    <th>Reward Title</th>
+                    <th>Spend Requirement</th>
+                    <th>Original Price</th>
+                    <th>Order</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% if (products && products.length > 0) { %>
+                    <% products.forEach(product => { %>
+                      <tr class="<%= product.isDeleted ? 'table-secondary opacity-75' : '' %>">
+                        <td>
+                          <% if (product.filename.endsWith('.mp4') || product.filename.endsWith('.webm')) { %>
+                            <video src="<%= product.filename %>" class="media-preview" muted loop onmouseover="this.play()" onmouseout="this.pause()"></video>
+                          <% } else { %>
+                            <img src="<%= product.filename %>" class="media-preview" onerror="this.src='/images/logo.jpeg'">
+                          <% } %>
+                        </td>
+                        <td><span class="fw-bold fs-5"><%= product.label %></span></td>
+                        <td><%= product.description %></td>
+                        <td><span class="text-decoration-line-through text-danger fw-bold"><%= product.price %></span></td>
+                        <td><span class="badge bg-secondary"><%= product.order || 0 %></span></td>
+                        <td>
+                          <% if (product.isDeleted) { %>
+                            <span class="badge bg-danger">Blocked</span>
+                          <% } else { %>
+                            <span class="badge bg-success">Visible</span>
+                          <% } %>
+                        </td>
+                        <td class="text-end">
+                          <form action="/admin/instant-rewards/toggle-delete/<%= product._id %>" method="POST" class="d-inline">
+                            <button class="btn btn-sm <%= product.isDeleted ? 'btn-success' : 'btn-warning' %>" title="<%= product.isDeleted ? 'Unblock' : 'Block' %>">
+                              <i class="bi <%= product.isDeleted ? 'bi-arrow-counterclockwise' : 'bi-eye-slash' %>"></i>
+                            </button>
+                          </form>
+                          <button class="btn btn-sm btn-outline-primary edit-btn" 
+                            data-id="<%= product._id %>" 
+                            data-label="<%= product.label %>" 
+                            data-description="<%= product.description %>" 
+                            data-price="<%= product.price %>" 
+                            data-filename="<%= product.filename %>" 
+                            data-order="<%= product.order %>">
+                            <i class="bi bi-pencil-square"></i>
+                          </button>
+                          <form action="/admin/instant-rewards/delete/<%= product._id %>" method="POST" class="d-inline">
+                            <button class="btn btn-sm btn-danger" onclick="return confirm('Delete permanently?')">
+                              <i class="bi bi-trash"></i>
+                            </button>
+                          </form>
+                        </td>
+                      </tr>
+                    <% }) %>
+                  <% } else { %>
+                    <tr><td colspan="7" class="text-center text-muted py-5">No instant rewards found.</td></tr>
+                  <% } %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+    </div>
+
+    <!-- ADD MODAL -->
+    <div class="modal fade" id="addProductModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <form action="/admin/instant-rewards/add" method="POST" enctype="multipart/form-data" class="modal-content p-4">
+          <h5 class="fw-bold mb-4">Add Instant Reward</h5>
+          <input type="hidden" name="section" value="instant-reward">
+          
+          <div class="mb-3">
+            <label class="form-label small fw-bold text-muted">Reward Title</label>
+            <input name="label" class="form-control" placeholder="e.g. Handwash Reward">
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label small fw-bold text-muted">Spend Requirement</label>
+            <input name="description" class="form-control" placeholder="e.g. Spend £5 and claim now" required>
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label small fw-bold text-muted">Original Price (will show crossed out)</label>
+            <input name="price" class="form-control" placeholder="e.g. £2.99" required>
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label small fw-bold text-muted">Media (Image or Video)</label>
+            <input type="file" name="image" class="form-control" accept="image/*,video/*" required>
+          </div>
+          
+          <div class="mb-4">
+            <label class="form-label small fw-bold text-muted">Display Order</label>
+            <input name="order" type="number" class="form-control" value="0">
+          </div>
+          
+          <button class="btn btn-dark w-100 py-3 fw-bold">Save Reward</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- EDIT MODAL -->
+    <div class="modal fade" id="editProductModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <form id="editProductForm" method="POST" enctype="multipart/form-data" class="modal-content p-4">
+          <h5 class="fw-bold mb-4">Edit Instant Reward</h5>
+          <input type="hidden" name="section" value="instant-reward">
+          
+          <div class="mb-3">
+            <label class="form-label small fw-bold text-muted">Reward Title</label>
+            <input id="editLabel" name="label" class="form-control">
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label small fw-bold text-muted">Spend Requirement</label>
+            <input id="editDescription" name="description" class="form-control" required>
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label small fw-bold text-muted">Original Price</label>
+            <input id="editPrice" name="price" class="form-control" required>
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label small fw-bold text-muted">Change Media (Optional)</label>
+            <input type="file" name="image" class="form-control" accept="image/*,video/*">
+            <p class="small text-muted mt-2 mb-0">Current: <span id="currentFilename" class="fw-medium"></span></p>
+          </div>
+          
+          <div class="mb-4">
+            <label class="form-label small fw-bold text-muted">Display Order</label>
+            <input id="editOrder" name="order" type="number" class="form-control">
+          </div>
+          
+          <button class="btn btn-dark w-100 py-3 fw-bold">Update Reward</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.querySelectorAll('.edit-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          document.getElementById('editLabel').value = this.dataset.label;
+          document.getElementById('editDescription').value = this.dataset.description;
+          document.getElementById('editPrice').value = this.dataset.price;
+          document.getElementById('editOrder').value = this.dataset.order;
+          document.getElementById('currentFilename').textContent = this.dataset.filename;
+          document.getElementById('editProductForm').action = '/admin/instant-rewards/edit/' + this.dataset.id;
+          new bootstrap.Modal(document.getElementById('editProductModal')).show();
+        });
+      });
+    </script>
+</body>
+</html>

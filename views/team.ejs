@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Team - Root Millers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    :root {
+      --primary-red: #ff4d4d;
+      --accent-orange: #FF930F;
+      --dark: #0d0d0d;
+      --glass: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+    }
+
+    html, body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--dark);
+      color: white;
+      overflow-x: hidden;
+      width: 100%;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* 🔹 Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 60px;
+      background: rgba(13, 13, 13, 1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: 0.3s;
+    }
+
+    .nav-links a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover { color: white; }
+    .nav-links a.active { color: var(--primary-red); }
+
+    .menu-btn span {
+      width: 28px; height: 3px;
+      background: white; border-radius: 10px;
+      margin: 5px 0; display: block; transition: 0.3s;
+    }
+
+    /* 🔹 Header */
+    .team-header {
+      padding: 100px 20px 70px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .team-header h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      background: linear-gradient(to right, #fff, #bbb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+    }
+
+    /* 🔹 Team Cards */
+    .team-card {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      border-radius: 40px;
+      border: 1px solid var(--glass-border);
+      transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      overflow: hidden;
+      position: relative;
+      height: 100%;
+    }
+
+    .team-card:hover {
+      transform: translateY(-14px);
+      border-color: rgba(255, 77, 77, 0.4);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .team-img {
+      height: 280px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      transition: 0.5s;
+    }
+
+    .team-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; clip-path: inset(2px) !important;
+      transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .team-card:hover .team-img img { transform: scale(1.08); }
+    .team-card:hover .team-img { background: rgba(255, 77, 77, 0.05); }
+
+    .team-body { padding: 28px 24px; }
+
+    .team-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 6px;
+    }
+
+    .team-job {
+      color: var(--primary-red);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      margin-bottom: 6px;
+    }
+
+    .team-role {
+      display: inline-block;
+      background: rgba(255, 77, 77, 0.12);
+      color: rgba(255, 147, 15, 0.9);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0 14px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+    }
+
+    .team-bio {
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Empty state */
+    .empty-team {
+      text-align: center;
+      padding: 80px 20px;
+      border: 1px dashed rgba(255, 255, 255, 0.1);
+      border-radius: 40px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .footer {
+      padding: 60px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      text-align: center;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    @media (max-width: 991px) {
+      .navbar { padding: 15px 30px; }
+
+      .menu-btn { display: flex !important; }
+
+      .nav-links {
+        position: fixed;
+        top: 0; right: -100%;
+        width: 80%; height: 100vh;
+        background: rgba(13, 13, 13, 0.98);
+        backdrop-filter: blur(30px);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        transition: 0.5s cubic-bezier(0.77, 0.2, 0.05, 1.0);
+        display: flex;
+      }
+
+      .nav-links.active { right: 0; }
+
+      .nav-links a {
+        margin: 20px 0;
+        font-size: 1.6rem;
+        margin-left: 0;
+      }
+
+      .team-header { padding: 70px 20px 50px; }
+    }
+
+    @media (max-width: 576px) {
+      .nav-links { width: 100%; }
+    }
+  </style>
+
+  <style>
+                        /* Professional Logo Global Style */
+    img[src*="logo.jpeg"] {
+      width: 50px !important;
+      height: 50px !important;
+      max-height: 50px !important;
+      border-radius: 12px !important;
+      background: #ffffff !important;
+      padding: 0 !important;
+      object-fit: cover !important;
+      border: 2px solid #ffffff !important;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15) !important;
+      outline: none !important;
+      clip-path: inset(1px) !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="navbar">
+    <a href="/" class="d-flex align-items-center text-decoration-none">
+      <img src="/images/logo.jpeg" alt="Logo" style="width: auto; height: 45px; border-radius: 6px; background: #ffffff; padding: 0; object-fit: contain; border: none; box-shadow: none;">
+      <span class="ms-2 fw-bold fs-5 text-white">Root Millers</span>
+    </a>
+    <div class="menu-btn d-lg-none" style="display:flex;flex-direction:column;gap:6px;cursor:pointer;z-index:1100;" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="/">Home</a>
+      <a href="/team" class="active">Our Team</a>
+      <a href="/contact">Contact</a>
+      <a href="/loyalty-points">Loyalty points</a>
+      <a href="/raffle-tickets">🎟️ Raffle Tickets</a>
+    </div>
+  </div>
+
+  <div class="team-header">
+    <h1 class="display-4 fw-bold mb-3">Meet Our Expert Team</h1>
+    <p class="text-white-50 fs-5">Defining the future of rewarding retail experiences.</p>
+  </div>
+
+  <div class="container my-3 pb-5">
+    <% if (members && members.length > 0) { %>
+      <div class="row g-4">
+        <% members.forEach(function(member) { %>
+          <div class="col-sm-6 col-lg-4">
+            <div class="team-card">
+              <div class="team-img">
+                <% if (member.photo) { %>
+                  <img src="<%= member.photo %>" alt="<%= member.name %>" onerror="this.parentElement.innerHTML='<span>👤</span>'">
+                <% } else { %>
+                  <span>👤</span>
+                <% } %>
+              </div>
+              <div class="team-body">
+                <% if (member.name) { %>
+                  <div class="team-name"><%= member.name %></div>
+                <% } %>
+                <% if (member.jobTitle) { %>
+                  <div class="team-job"><%= member.jobTitle %></div>
+                <% } %>
+                <% if (member.role) { %>
+                  <span class="team-role"><%= member.role %></span>
+                <% } %>
+                <% if (member.bio) { %>
+                  <p class="team-bio"><%= member.bio %></p>
+                <% } %>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="empty-team">
+        <i class="bi bi-people fs-1 d-block mb-3 opacity-40"></i>
+        <p class="fs-5 mb-0">Team members will be displayed here once added by the admin.</p>
+      </div>
+    <% } %>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 Root Millers. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById('navLinks');
+      const menuBtn = document.querySelector('.menu-btn');
+      nav.classList.toggle('active');
+      const spans = menuBtn.querySelectorAll('span');
+      if (nav.classList.contains('active')) {
+        spans[0].style.transform = 'rotate(45deg) translate(6px, 6px)';
+        spans[1].style.opacity = '0';
+        spans[2].style.transform = 'rotate(-45deg) translate(6px, -7px)';
+      } else {
+        spans[0].style.transform = 'none';
+        spans[1].style.opacity = '1';
+        spans[2].style.transform = 'none';
+      }
+    }
+  </script>
+</body>
+
+</html>

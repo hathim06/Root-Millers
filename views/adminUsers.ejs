@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>User Management</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #f8f9fa;
+      overflow-x: hidden;
+    }
+
+    .status-dot {
+      height: 12px;
+      width: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 5px;
+    }
+
+    .status-active {
+      background-color: #28a745;
+    }
+
+    .status-inactive {
+      background-color: #dc3545;
+    }
+
+    .table-container {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      padding: 25px;
+    }
+
+    .table th {
+      color: #888;
+      font-weight: 500;
+    }
+
+    .table-hover tbody tr:hover {
+      background-color: #f5f5f5;
+    }
+  </style>
+
+  <style>
+                        /* Professional Logo Global Style */
+    img[src*="logo.jpeg"] {
+      width: 50px !important;
+      height: 50px !important;
+      max-height: 50px !important;
+      border-radius: 12px !important;
+      background: #ffffff !important;
+      padding: 0 !important;
+      object-fit: cover !important;
+      border: 2px solid #ffffff !important;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15) !important;
+      outline: none !important;
+      clip-path: inset(1px) !important;
+    }
+  </style>
+</head>
+
+<body class="d-flex">
+
+  <!-- Sidebar -->
+  <%- include('partials/adminSidebar', { activePage: 'users' }) %>
+
+    <div class="flex-grow-1 d-flex flex-column" style="height: 100vh; overflow-y: auto;">
+
+      <!-- Navbar -->
+      <%- include('partials/adminNavbar') %>
+
+        <main class="p-5">
+
+          <!-- Header -->
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold m-0">User Management</h2>
+
+            <button class="btn px-4" style="background:#222;color:#fff;border-radius:10px" data-bs-toggle="modal"
+              data-bs-target="#addUserModal">
+              <i class="bi bi-plus-circle me-1"></i> Add User
+            </button>
+          </div>
+
+          <!-- Table -->
+          <div class="table-container">
+
+            <!-- Search -->
+            <div class="mb-4">
+              <input type="text" id="searchInput" class="form-control" placeholder="Search users..."
+                oninput="debounceSearch()">
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Postcode</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody id="userTableBody">
+
+                  <% if (users && users.length> 0) { %>
+
+                    <% users.forEach(user=> { %>
+                      <tr>
+                        <td>
+                          <%= user.name %>
+                        </td>
+                        <td>
+                          <%= user.phone %>
+                        </td>
+                        <td>
+                          <%= user.postcode %>
+                        </td>
+
+                        <td>
+                          <% if (user.isActive) { %>
+                            <span class="status-dot status-active"></span> Active
+                            <% } else { %>
+                              <span class="status-dot status-inactive"></span> Inactive
+                              <% } %>
+                        </td>
+
+                        <td class="text-end">
+
+                          <!-- Toggle -->
+                          <form action="/admin/users/toggle/<%= user._id %>" method="POST" class="d-inline">
+                            <button class="btn btn-sm <%= user.isActive ? 'btn-warning' : 'btn-success' %>">
+                              <i class="bi <%= user.isActive ? 'bi-pause' : 'bi-play' %>"></i>
+                            </button>
+                          </form>
+
+                          <!-- Edit -->
+                          <button class="btn btn-sm btn-primary"
+                            onclick='openEditModal("<%= user._id %>", "<%= user.name %>", "<%= user.phone %>", "<%= user.postcode %>")'>
+                            <i class="bi bi-pencil"></i>
+                          </button>
+
+                          <!-- Delete -->
+                          <form action="/admin/users/delete/<%= user._id %>" method="POST" class="d-inline">
+                            <button class="btn btn-sm btn-danger" onclick="return confirm('Delete this user?')">
+                              <i class="bi bi-trash"></i>
+                            </button>
+                          </form>
+
+                        </td>
+                      </tr>
+                      <% }) %>
+
+                        <% } else { %>
+
+                          <tr>
+                            <td colspan="5" class="text-center text-muted py-4">
+                              No users found
+                            </td>
+                          </tr>
+
+                          <% } %>
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </main>
+    </div>
+
+    <!-- ADD MODAL -->
+    <div class="modal fade" id="addUserModal">
+      <div class="modal-dialog">
+        <form action="/admin/users/add" method="POST" class="modal-content p-3">
+
+          <h5>Add User</h5>
+
+          <input name="name" class="form-control mb-2" placeholder="Name" required>
+          <input name="phone" class="form-control mb-2" placeholder="Phone" required>
+          <input name="postcode" class="form-control mb-3" placeholder="Postcode" required>
+
+          <button class="btn btn-dark">Save</button>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- EDIT MODAL -->
+    <div class="modal fade" id="editUserModal">
+      <div class="modal-dialog">
+        <form id="editUserForm" method="POST" class="modal-content p-3">
+
+          <h5>Edit User</h5>
+
+          <input id="editName" name="name" class="form-control mb-2">
+          <input id="editPhone" name="phone" class="form-control mb-2">
+          <input id="editPostcode" name="postcode" class="form-control mb-3">
+
+          <button class="btn btn-dark">Update</button>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      function openEditModal(id, name, phone, postcode) {
+        document.getElementById('editName').value = name;
+        document.getElementById('editPhone').value = phone;
+        document.getElementById('editPostcode').value = postcode;
+        document.getElementById('editUserForm').action = '/admin/users/edit/' + id;
+
+        new bootstrap.Modal(document.getElementById('editUserModal')).show();
+      }
+
+      let timeout;
+      function debounceSearch() {
+        clearTimeout(timeout);
+        timeout = setTimeout(searchUsers, 300);
+      }
+
+      async function searchUsers() {
+        const q = document.getElementById('searchInput').value;
+
+        const res = await fetch('/admin/users/search?q=' + q);
+        const users = await res.json();
+
+        const tbody = document.getElementById('userTableBody');
+        tbody.innerHTML = '';
+
+        if (users.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5">No users found</td></tr>';
+          return;
+        }
+
+        users.forEach(user => {
+          tbody.innerHTML += `
+          <tr>
+            <td>${user.name}</td>
+            <td>${user.phone}</td>
+            <td>${user.postcode}</td>
+            <td>
+              <span class="status-dot ${user.isActive ? 'status-active' : 'status-inactive'}"></span>
+              ${user.isActive ? 'Active' : 'Inactive'}
+            </td>
+            <td class="text-end">
+                <form action="/admin/users/toggle/${user._id}" method="POST" class="d-inline">
+                    <button class="btn btn-sm ${user.isActive ? 'btn-warning' : 'btn-success'}">
+                        <i class="bi ${user.isActive ? 'bi-pause' : 'bi-play'}"></i>
+                    </button>
+                </form>
+                <button class="btn btn-sm btn-primary" onclick='openEditModal("${user._id}", "${user.name}", "${user.phone}", "${user.postcode}")'>
+                    <i class="bi bi-pencil"></i>
+                </button>
+                <form action="/admin/users/delete/${user._id}" method="POST" class="d-inline">
+                    <button class="btn btn-sm btn-danger" onclick="return confirm('Delete this user?')">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </form>
+            </td>
+          </tr>
+        `;
+        });
+      }
+    </script>
+
+</body>
+
+</html>

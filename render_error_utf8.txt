@@ -1,0 +1,124 @@
+﻿node : Render Error: C:\Use
+rs\user\OneDrive\Desktop\pr
+oject\views\adminDashboard.
+ejs:45
+At line:1 char:1
++ node test_render.js > 
+render_error_full.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo         
+     : NotSpecified: (Ren  
+  der Error: C...ashboar   
+ d.ejs:45:String) [], R    
+emoteException
+    + FullyQualifiedErrorI 
+   d : NativeCommandError
+ 
+    43| <body 
+class="d-flex">
+    44| 
+ >> 45|   <%- include('part
+ials/adminSidebar', { 
+activePage: 'dashboard' }) 
+%>
+    46| 
+    47|     <div 
+class="flex-grow-1 d-flex 
+flex-column" 
+style="height: 100vh; 
+overflow-y: auto;">
+    48|       <%- include('
+partials/adminNavbar') %>
+
+C:\Users\user\OneDrive\Desk
+top\project\views\partials\
+adminSidebar.ejs:8
+    6|   <hr class="mt-0">
+    7|   <ul class="nav 
+nav-pills flex-column 
+mb-auto gap-2">
+ >> 8|     <%- include('par
+tials/adminSidebarLinks') 
+%>
+    9|   </ul>
+    10| </div>
+    11| 
+
+Could not find the include 
+file "partials/adminSidebar
+Links"
+Error: C:\Users\user\OneDri
+ve\Desktop\project\views\ad
+minDashboard.ejs:45
+    43| <body 
+class="d-flex">
+    44| 
+ >> 45|   <%- include('part
+ials/adminSidebar', { 
+activePage: 'dashboard' }) 
+%>
+    46| 
+    47|     <div 
+class="flex-grow-1 d-flex 
+flex-column" 
+style="height: 100vh; 
+overflow-y: auto;">
+    48|       <%- include('
+partials/adminNavbar') %>
+
+C:\Users\user\OneDrive\Desk
+top\project\views\partials\
+adminSidebar.ejs:8
+    6|   <hr class="mt-0">
+    7|   <ul class="nav 
+nav-pills flex-column 
+mb-auto gap-2">
+ >> 8|     <%- include('par
+tials/adminSidebarLinks') 
+%>
+    9|   </ul>
+    10| </div>
+    11| 
+
+Could not find the include 
+file "partials/adminSidebar
+Links"
+    at getIncludePath (C:\U
+sers\user\OneDrive\Desktop\
+project\node_modules\ejs\li
+b\cjs\ejs.js:170:19)
+    at includeFile (C:\User
+s\user\OneDrive\Desktop\pro
+ject\node_modules\ejs\lib\c
+js\ejs.js:284:21)
+    at include (C:\Users\us
+er\OneDrive\Desktop\project
+\node_modules\ejs\lib\cjs\e
+js.js:630:24)
+    at eval ("C:\\Users\\us
+er\\OneDrive\\Desktop\\proj
+ect\\views\\partials\\admin
+Sidebar.ejs":12:17)
+    at adminSidebar (C:\Use
+rs\user\OneDrive\Desktop\pr
+oject\node_modules\ejs\lib\
+cjs\ejs.js:632:23)
+    at include (C:\Users\us
+er\OneDrive\Desktop\project
+\node_modules\ejs\lib\cjs\e
+js.js:630:47)
+    at eval ("C:\\Users\\us
+er\\OneDrive\\Desktop\\proj
+ect\\views\\adminDashboard.
+ejs":12:17)
+    at adminDashboard (C:\U
+sers\user\OneDrive\Desktop\
+project\node_modules\ejs\li
+b\cjs\ejs.js:632:23)
+    at C:\Users\user\OneDri
+ve\Desktop\project\node_mod
+ules\ejs\lib\cjs\ejs.js:239
+:50
+    at new Promise 
+(<anonymous>)

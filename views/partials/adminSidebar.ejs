@@ -1,0 +1,23 @@
+<!-- 🔹 Desktop Sidebar (Hidden on mobile) -->
+<div class="d-none d-lg-flex flex-column flex-shrink-0 p-3 bg-white border-end shadow-sm sticky-top" style="width: 250px; height: 100vh;">
+  <a href="/admin/dashboard" class="d-flex align-items-center mb-4 mt-2 me-md-auto link-dark text-decoration-none px-3">
+    <span class="fs-4 fw-bold text-primary">RootMillers</span>
+  </a>
+  <hr class="mt-0">
+  <ul class="nav nav-pills flex-column mb-auto gap-2">
+    <%- include('adminSidebarLinks') %>
+  </ul>
+</div>
+
+<!-- 🔹 Mobile Offcanvas Sidebar -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="adminSidebarMobile" aria-labelledby="adminSidebarMobileLabel" style="width: 280px;">
+  <div class="offcanvas-header border-bottom">
+    <h5 class="offcanvas-title fw-bold text-primary" id="adminSidebarMobileLabel">RootMillers</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body p-3">
+    <ul class="nav nav-pills flex-column mb-auto gap-2">
+      <%- include('adminSidebarLinks') %>
+    </ul>
+  </div>
+</div>

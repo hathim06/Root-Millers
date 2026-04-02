@@ -1,0 +1,23 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom px-4 py-3 sticky-top">
+  <div class="container-fluid">
+    <!-- 🔹 Mobile Toggle Button -->
+    <button class="btn btn-outline-dark d-lg-none me-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminSidebarMobile" aria-controls="adminSidebarMobile">
+      <i class="bi bi-list fs-4"></i>
+    </button>
+
+    <span class="navbar-brand fw-bold mb-0 h4 d-none d-sm-inline-block" style="color: #222;">Admin Dashboard</span>
+    
+    <div class="ms-auto d-flex align-items-center">
+      <div class="d-none d-md-flex align-items-center me-3 border-end pe-3 border-secondary">
+        <% if (locals.admin && locals.admin.profilePic && locals.admin.profilePic.trim() !== '') { %>
+          <img src="<%= locals.admin.profilePic %>" class="rounded-circle me-2 shadow-sm" width="35" height="35" style="object-fit: cover; clip-path: inset(2px) !important;" alt="Avatar">
+        <% } else { %>
+          <i class="bi bi-person-circle text-muted fs-4 me-2"></i>
+        <% } %>
+        <span class="text-muted fw-medium small"><%= locals.admin ? locals.admin.username : 'Admin' %></span>
+      </div>
+      <a href="/admin/logout" class="btn btn-sm btn-outline-danger shadow-sm px-3" style="border-radius: 8px;">Logout</a>
+    </div>
+  </div>
+</nav>
+

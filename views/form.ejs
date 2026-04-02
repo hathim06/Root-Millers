@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Root Millers — Win Amazing Gifts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --red: #ff4d4d;
+      --orange: #ff930f;
+      --dark: #0d0d0d;
+      --glass: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      background: var(--dark);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .split-layout {
+      display: flex;
+      flex: 1;
+      min-height: 100vh;
+    }
+
+    /* 🔹 LEFT SIDE: Promo */
+    .promo-side {
+      flex: 1.2;
+      background: linear-gradient(135deg, #111 0%, #000 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 10%;
+      position: relative;
+      overflow: hidden;
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Animated gradient orbs for promo side */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.25;
+      animation: float 10s infinite alternate ease-in-out;
+      pointer-events: none;
+    }
+    .orb-1 { width: 400px; height: 400px; background: var(--red); top: -100px; left: -100px; }
+    .orb-2 { width: 300px; height: 300px; background: var(--orange); bottom: -50px; right: -50px; animation-delay: 2s; }
+
+    @keyframes float {
+      from { transform: translate(0, 0); }
+      to { transform: translate(30px, 30px); }
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 60px;
+      z-index: 2;
+    }
+
+    .brand-logo img {
+      width: 60px;
+      height: 60px;
+      border-radius: 6px;
+      background: #ffffff;
+      padding: 0;
+      object-fit: contain;
+      border: none;
+      box-shadow: none;
+    }
+
+    .brand-logo span {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: white;
+    }
+
+    .promo-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .promo-heading {
+      font-size: 3.5rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 15px;
+      background: linear-gradient(to bottom right, #fff 30%, #999 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -2px;
+    }
+
+    .promo-subheading {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 50px;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 20px;
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      border: 1px solid var(--glass-border);
+      transition: 0.3s;
+    }
+
+    .step-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateX(10px);
+    }
+
+    .step-num {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, var(--red), var(--orange));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(255, 77, 77, 0.3);
+    }
+
+    .step-info h5 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .step-info p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.5);
+      margin: 0;
+    }
+
+    /* 🔹 RIGHT SIDE: Form */
+    .form-side {
+      flex: 1;
+      background: var(--dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 80px 40px;
+      position: relative;
+    }
+
+    .form-container {
+      max-width: 400px;
+      width: 100%;
+      z-index: 2;
+    }
+
+    .form-header {
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .form-header h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+    }
+
+    .form-header p {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .input-group-custom {
+      margin-bottom: 25px;
+    }
+
+    .input-group-custom label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .input-group-custom input {
+      width: 100%;
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      color: white;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .input-group-custom input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--red);
+      box-shadow: 0 0 20px rgba(255, 77, 77, 0.15);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(135deg, var(--red), var(--orange));
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 10px 30px rgba(255, 77, 77, 0.3);
+      margin-top: 10px;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(255, 77, 77, 0.45);
+    }
+
+    .form-footer {
+      margin-top: 35px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .form-footer a {
+      color: var(--red);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 991px) {
+      .split-layout {
+        flex-direction: column;
+      }
+      .promo-side {
+        padding: 60px 30px;
+        flex: none;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .promo-heading {
+        font-size: 2.5rem;
+      }
+      .form-side {
+        padding: 60px 25px;
+      }
+      .orb-1 { width: 300px; height: 300px; }
+    }
+  </style>
+
+  <style>
+                        /* Professional Logo Global Style */
+    img[src*="logo.jpeg"] {
+      width: 50px !important;
+      height: 50px !important;
+      max-height: 50px !important;
+      border-radius: 12px !important;
+      background: #ffffff !important;
+      padding: 0 !important;
+      object-fit: cover !important;
+      border: 2px solid #ffffff !important;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15) !important;
+      outline: none !important;
+      clip-path: inset(1px) !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="split-layout">
+    <!-- LEFT SIDE: Promo -->
+    <div class="promo-side">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      
+      <div class="brand-logo">
+        <img src="/images/logo.jpeg" alt="Logo">
+        <span>Root Millers</span>
+      </div>
+
+      <div class="promo-content">
+        <h2 class="promo-heading">Begin Your <br>Winning Journey</h2>
+        <p class="promo-subheading">Sign up in seconds and unlock exclusive rewards.</p>
+
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-info">
+              <h5>Quick Join</h5>
+              <p>Create your free account in less than a minute.</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-info">
+              <h5>Shop & Earn</h5>
+              <p>Add essentials to your cart and earn loyalty points.</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-info">
+              <h5>Claim Rewards</h5>
+              <p>Instant vouchers and weekly lucky draw entries.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-side">
+      <div class="form-container">
+        <div class="form-header">
+          <h2>Create Account</h2>
+          <p>Join thousands of winners today.</p>
+        </div>
+
+        <% if (locals.error) { %>
+          <div class="alert alert-danger border-0 bg-danger bg-opacity-10 text-danger mb-4" style="border-radius: 12px; font-size: 0.9rem;">
+            <i class="bi bi-exclamation-circle-fill me-2"></i> <%= error %>
+          </div>
+        <% } %>
+
+        <form action="/submit" method="POST">
+          <div class="input-group-custom">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="John Doe" required>
+          </div>
+
+          <div class="input-group-custom">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+44 7000 000000" pattern="^\+?[0-9\s\-\(\)]{7,15}$" title="Please enter a valid phone number" required>
+          </div>
+
+          <div class="input-group-custom">
+            <label for="postcode">Postcode</label>
+            <input type="text" id="postcode" name="postcode" placeholder="E14 5AB" pattern="^[a-zA-Z0-9\s]{5,10}$" title="Please enter a valid postcode" required>
+          </div>
+
+          <button type="submit" class="btn-submit">Join Community Now</button>
+        </form>
+
+        <div class="form-footer">
+          <p>By joining, you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+          <p class="mt-4">Already have a membership? Just show your card in-store!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Add spinner to submit buttons on form submit
+    document.querySelectorAll('form').forEach(form => {
+      form.addEventListener('submit', function() {
+        const btn = this.querySelector('button[type="submit"]');
+        if(btn) {
+          btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Loading...`;
+          btn.style.pointerEvents = 'none';
+          btn.style.opacity = '0.7';
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
