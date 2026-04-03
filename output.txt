@@ -1,0 +1,5 @@
+﻿[dotenv@17.3.1] injecting env (10) from .env -- tip: ≡ƒñû agentic secret storage: https://dotenvx.com/as2
+[dotenv@17.3.1] injecting env (0) from .env -- tip: ≡ƒ¢í∩╕Å auth for agents: https://vestauth.com
+SESSION_SECRET: your_super_secret_session_key
+Server is running on port 2000
+Γ£à MongoDB Connected

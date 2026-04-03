@@ -464,13 +464,15 @@
       <span></span>
     </div>
     <div class="nav-links" id="navLinks">
-
       <a href="/">Home</a>
       <a href="/team">Our Team</a>
       <a href="/contact">Contact</a>
       <a href="/loyalty-points">Loyalty Points</a>
       <a href="/raffle-tickets" class="btn-nav-primary">🎟️ Raffle Tickets</a>
       <a href="/winners">Winners Circle</a>
+      <% if (locals.user) { %>
+        <a href="/logout" style="color: var(--red); border: 1px solid var(--red); padding: 5px 15px; border-radius: 50px; margin-left: 20px; text-decoration: none;">Logout</a>
+      <% } %>
     </div>
   </nav>
 

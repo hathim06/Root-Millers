@@ -7,6 +7,7 @@
   <title>Join Root Millers — Win Amazing Gifts</title>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <style>
     :root {
       --red: #ff4d4d;
@@ -252,6 +253,31 @@
       box-shadow: 0 15px 40px rgba(255, 77, 77, 0.45);
     }
 
+    /* 🔹 Password Toggle Styles */
+    .password-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrapper input {
+      padding-right: 50px !important;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 20px;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 1.2rem;
+      transition: 0.3s;
+      z-index: 10;
+    }
+
+    .toggle-password:hover {
+      color: var(--red);
+    }
+
     .form-footer {
       margin-top: 35px;
       text-align: center;
@@ -364,42 +390,103 @@
 
         <form action="/submit" method="POST">
           <div class="input-group-custom">
-            <label for="name">Full Name</label>
-            <input type="text" id="name" name="name" placeholder="John Doe" required>
+            <label for="name">Username</label>
+            <input type="text" id="name" name="name" placeholder="JohnDoe" required>
           </div>
 
           <div class="input-group-custom">
-            <label for="phone">Phone Number</label>
-            <input type="tel" id="phone" name="phone" placeholder="+44 7000 000000" pattern="^\+?[0-9\s\-\(\)]{7,15}$" title="Please enter a valid phone number" required>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="example@gmail.com" pattern=".+@gmail\.com$" title="Only @gmail.com addresses are allowed" required>
           </div>
 
           <div class="input-group-custom">
-            <label for="postcode">Postcode</label>
-            <input type="text" id="postcode" name="postcode" placeholder="E14 5AB" pattern="^[a-zA-Z0-9\s]{5,10}$" title="Please enter a valid postcode" required>
+            <label for="password">Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="password" name="password" placeholder="••••••••" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}" title="Must contain at least 8 characters, one uppercase, one number, and one special character" required>
+              <i class="bi bi-eye toggle-password" id="togglePassword"></i>
+            </div>
+          </div>
+
+          <div class="input-group-custom">
+            <label for="rePassword">Re-enter Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="rePassword" name="rePassword" placeholder="••••••••" required>
+              <i class="bi bi-eye toggle-password" id="toggleRePassword"></i>
+            </div>
           </div>
 
           <button type="submit" class="btn-submit">Join Community Now</button>
+          
+          <div class="mt-3 text-center" style="font-size: 0.9rem; color: rgba(255,255,255,0.5);">or</div>
+
+          <a href="/auth/google" class="btn-submit" style="display: flex; align-items: center; justify-content: center; background: white; color: black; gap: 10px; text-decoration: none;">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+            Continue with Google
+          </a>
         </form>
 
         <div class="form-footer">
           <p>By joining, you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
-          <p class="mt-4">Already have a membership? Just show your card in-store!</p>
+          <p class="mt-4">Already have an account? <a href="/login" style="color: var(--primary-red); font-size: 1.1rem; text-decoration: underline;">Login here</a></p>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    // Add spinner to submit buttons on form submit
-    document.querySelectorAll('form').forEach(form => {
-      form.addEventListener('submit', function() {
-        const btn = this.querySelector('button[type="submit"]');
-        if(btn) {
-          btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Loading...`;
-          btn.style.pointerEvents = 'none';
-          btn.style.opacity = '0.7';
-        }
-      });
+    // Client-side validation for signup
+    const form = document.querySelector('form');
+    const password = document.getElementById('password');
+    const rePassword = document.getElementById('rePassword');
+    const email = document.getElementById('email');
+
+    // Password Toggle Logic
+    function setupPasswordToggle(toggleId, passwordId) {
+        const toggle = document.querySelector(toggleId);
+        const passwordField = document.querySelector(passwordId);
+
+        toggle.addEventListener('click', function() {
+            const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordField.setAttribute('type', type);
+            this.classList.toggle('bi-eye');
+            this.classList.toggle('bi-eye-slash');
+        });
+    }
+
+    setupPasswordToggle('#togglePassword', '#password');
+    setupPasswordToggle('#toggleRePassword', '#rePassword');
+
+    form.addEventListener('submit', function(e) {
+      if (!email.value.toLowerCase().endsWith('@gmail.com')) {
+        e.preventDefault();
+        alert('❌ Only @gmail.com addresses are allowed.');
+        return;
+      }
+
+      const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+      if (!passwordRegex.test(password.value)) {
+        e.preventDefault();
+        alert('❌ Password must be at least 8 characters long and include an uppercase letter, a number, and a special character.');
+        return;
+      }
+
+      if (password.value !== rePassword.value) {
+        e.preventDefault();
+        alert('❌ Passwords do not match. Please try again.');
+        return;
+      }
+
+      const btn = this.querySelector('button[type="submit"]');
+      if(btn) {
+        btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Joining...`;
+        btn.style.pointerEvents = 'none';
+        btn.style.opacity = '0.7';
+      }
     });
   </script>
 </body>

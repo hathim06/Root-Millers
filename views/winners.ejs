@@ -297,13 +297,15 @@
         <span></span>
       </div>
       <div class="nav-links" id="navLinks">
-
         <a href="/">Home</a>
         <a href="/team">Our Team</a>
         <a href="/contact">Contact</a>
         <a href="/loyalty-points">Loyalty points</a>
         <a href="/raffle-tickets">Raffle Tickets</a>
         <a href="/winners/submit" class="btn btn-outline-light rounded-pill px-4 fw-bold">Share Story</a>
+        <% if (locals.user) { %>
+          <a href="/logout" style="color: var(--primary-red); border: 1px solid var(--primary-red); padding: 5px 15px; border-radius: 50px; margin-left: 20px; text-decoration: none;">Logout</a>
+        <% } %>
       </div>
     </div>
   </nav>

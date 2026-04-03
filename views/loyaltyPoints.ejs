@@ -332,12 +332,14 @@
             <span></span>
         </div>
         <div class="nav-actions" id="navActions">
-
             <a href="/" class="text-white text-decoration-none mx-3">Home</a>
             <a href="/team" class="text-white text-decoration-none mx-3">Our Team</a>
             <a href="/contact" class="text-white text-decoration-none mx-3">Contact</a>
             <a href="/loyalty-points" class="text-white text-decoration-none mx-3">Loyalty points</a>
             <a href="/raffle-tickets" class="text-white text-decoration-none mx-3">🎟️ Raffle Tickets</a>
+            <% if (locals.user) { %>
+                <a href="/logout" style="color: var(--red); border: 1px solid var(--red); padding: 5px 15px; border-radius: 50px; margin-left: 20px; text-decoration: none;">Logout</a>
+            <% } %>
         </div>
     </nav>
 

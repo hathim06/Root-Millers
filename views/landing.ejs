@@ -721,7 +721,11 @@
     <div class="nav-actions" id="navActions">
       <a href="/raffle-tickets" class="btn-nav btn-nav-ghost">🎟️ Raffle Tickets</a>
       <a href="/loyalty-points" class="btn-nav btn-nav-ghost">Collect Loyalty Points</a>
-      <a href="/form" class="btn-nav btn-nav-primary">Join Free →</a>
+      <% if (locals.user) { %>
+        <a href="/logout" class="btn-nav btn-nav-primary" style="background: var(--primary-red); border: none;">Logout</a>
+      <% } else { %>
+        <a href="/form" class="btn-nav btn-nav-primary">Join Free →</a>
+      <% } %>
     </div>
   </nav>
 
@@ -750,7 +754,7 @@
 
       <a href="/form" class="hero-cta">
         <i class="bi bi-lightning-charge-fill"></i>
-        Claim Your Rewards Now
+        Win Prize
       </a>
 
       <div class="hero-stats">

@@ -106,18 +106,29 @@ const transporter = nodemailer.createTransport({
 };
 
 // spreadsheetId moved to .env
-// 📌 Main Service
+// 📌 Main Service (Used for processing claims)
 exports.processForm = async (data) => {
   // 🔍 check first
-  const exists = await checkUserExists(data);
+  let user = await User.findOne({ phone: data.phone });
 
-  if (exists) {
-    throw new Error("User already exists");
+  if (!user) {
+    // Doesn't exist? Create new one
+    await User.create(data);
+  } else {
+    // Exists? Update current record (don't create duplicate)
+    user.name = data.name;
+    user.postcode = data.postcode;
+    await user.save();
   }
 
-  await User.create(data);
+  // ✅ save to sheet and email even if they already had a record
+  await saveToGoogleSheet(data);
+  await sendEmail(data);
+};
 
-  // ✅ save only if new
+// 📌 Process Claim (For the new flow)
+exports.processClaim = async (data) => {
+  // Only submit to sheets and email
   await saveToGoogleSheet(data);
   await sendEmail(data);
 };

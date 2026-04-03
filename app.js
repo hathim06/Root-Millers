@@ -1,4 +1,4 @@
-require("dotenv").config();
+require("dotenv").config({ override: true });
 const express = require("express");
 const path = require("path");
 const nocache = require("nocache");
@@ -32,13 +32,25 @@ app.use(
     cookie: {
       secure: false, // IMPORTANT (since no HTTPS locally)
       httpOnly: true,
+      maxAge: 30 * 24 * 60 * 60 * 1000 // 30 days persistent login
     },
   })
 );
 app.set("trust proxy", 1);
+require("./config/passport");
+const passport = require("passport");
+
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
+
+app.use(passport.initialize());
+app.use(passport.session());
+
+app.use((req, res, next) => {
+  res.locals.user = req.user || req.session.userId || req.session.userPhone || null;
+  next();
+});
 
 app.use("/", formRoutes);
 app.use("/", imageRoutes);

@@ -237,6 +237,9 @@
       <a href="/contact">Contact</a>
       <a href="/loyalty-points">Loyalty points</a>
       <a href="/raffle-tickets">🎟️ Raffle Tickets</a>
+      <% if (locals.user) { %>
+        <a href="/logout" style="color: var(--primary-red); border: 1px solid var(--primary-red); padding: 5px 15px; border-radius: 50px; margin-left: 20px; text-decoration: none;">Logout</a>
+      <% } %>
     </div>
   </div>
 
