@@ -223,25 +223,102 @@
       gap: 10px;
       background: linear-gradient(135deg, var(--red), var(--orange));
       color: white;
-      padding: 20px 50px;
-      border-radius: 60px;
-      font-size: 1.15rem;
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-size: 1.1rem;
       font-weight: 700;
       text-decoration: none;
-      box-shadow: 0 20px 50px rgba(255, 77, 77, 0.4);
+      box-shadow: 0 15px 35px rgba(255, 77, 77, 0.35);
       transition: 0.3s;
       animation: fadeInUp 0.8s ease-out 0.35s both;
-      letter-spacing: 0.2px;
     }
 
-    .hero-cta:hover {
+    /* 🔹 HERO FORM CARD STYLES */
+    .hero-form-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 30px;
+      max-width: 450px;
+      margin: 40px auto 0;
+      text-align: left;
+      animation: fadeInUp 0.8s ease-out 0.4s both;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    }
+
+    .form-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-align: center;
       color: white;
-      transform: translateY(-4px) scale(1.02);
-      box-shadow: 0 28px 60px rgba(255, 77, 77, 0.55);
     }
 
-    .hero-cta i {
-      font-size: 1.2rem;
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .input-grp {
+      margin-bottom: 15px;
+    }
+
+    .input-grp label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 8px;
+    }
+
+    .input-grp input {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: white;
+      font-size: 0.95rem;
+      transition: 0.3s;
+    }
+
+    .input-grp input:focus {
+      outline: none;
+      border-color: var(--red);
+      background: rgba(255,255,255,0.08);
+      box-shadow: 0 0 15px rgba(255, 77, 77, 0.15);
+    }
+
+    .btn-join {
+      width: 100%;
+      background: linear-gradient(135deg, var(--red), var(--orange));
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 5px;
+      box-shadow: 0 10px 25px rgba(255, 77, 77, 0.3);
+    }
+
+    .btn-join:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 35px rgba(255, 77, 77, 0.45);
+    }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+      margin-top: 15px;
     }
 
     .hero-stats {
@@ -598,16 +675,23 @@
       }
 
       .hero-stats {
-        gap: 16px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
         margin-top: 40px;
+        width: 100%;
+      }
+
+      .stat-item {
+        padding: 5px;
       }
 
       .stat-num {
-        font-size: 1.4rem;
+        font-size: 1.25rem;
       }
 
       .stat-label {
-        font-size: 0.78rem;
+        font-size: 0.7rem;
       }
 
       .section-title {
@@ -722,7 +806,8 @@
       <a href="/raffle-tickets" class="btn-nav btn-nav-ghost">🎟️ Raffle Tickets</a>
       <a href="/loyalty-points" class="btn-nav btn-nav-ghost">Collect Loyalty Points</a>
       <% if (locals.user) { %>
-        <a href="/logout" class="btn-nav btn-nav-primary" style="background: var(--primary-red); border: none;">Logout</a>
+        <a href="/" class="btn-nav btn-nav-primary">Go to Home</a>
+        <a href="/logout" class="btn-nav btn-nav-ghost ms-2" style="border-color: var(--red); color: var(--red);">Logout</a>
       <% } else { %>
         <a href="/form" class="btn-nav btn-nav-primary">Join Free →</a>
       <% } %>
@@ -736,26 +821,28 @@
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
 
-    <div class="hero-content">
-      <div class="hero-badge">
-        <span class="dot"></span>
-        🎉 The 50 Fest is Live — Limited Spots!
+    <div class="container" style="position: relative; z-index: 2;">
+      <div class="hero-content mx-auto">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          🎉 The 50 Fest is Live — Limited Spots!
+        </div>
+
+        <h1 class="hero-title">
+          Win <span class="highlight">Amazing</span><br>
+          Gifts &amp; Rewards
+        </h1>
+
+        <p class="hero-subtitle">
+          Join Root Millers' exclusive rewards program and unlock instant prizes, lucky draw entries, hidden vouchers, and
+          premium gifts — every time you shop.
+        </p>
+
+        <a href="/form" class="hero-cta">
+          <i class="bi bi-lightning-charge-fill"></i>
+          Win Prize
+        </a>
       </div>
-
-      <h1 class="hero-title">
-        Win <span class="highlight">Amazing</span><br>
-        Gifts &amp; Rewards
-      </h1>
-
-      <p class="hero-subtitle">
-        Join Root Millers' exclusive rewards program and unlock instant prizes, lucky draw entries, hidden vouchers, and
-        premium gifts — every time you shop.
-      </p>
-
-      <a href="/form" class="hero-cta">
-        <i class="bi bi-lightning-charge-fill"></i>
-        Win Prize
-      </a>
 
       <div class="hero-stats">
         <div class="stat-item">
@@ -899,6 +986,37 @@
       </footer>
 
       <script>
+    // Navbar Scroll Effect
+    window.addEventListener('scroll', function () {
+      const nav = document.querySelector('.top-nav');
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileDrawer');
+      const overlay = document.getElementById('menuOverlay');
+      drawer.classList.toggle('active');
+      overlay.classList.toggle('active');
+    }
+
+    // Form Submission Spinner
+    const regForm = document.querySelector('form');
+    if (regForm) {
+      regForm.addEventListener('submit', function() {
+        const btn = this.querySelector('button[type="submit"]');
+        if (btn) {
+          btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Joining...`;
+          btn.disabled = true;
+          btn.style.opacity = '0.8';
+        }
+      });
+    }
+
     function toggleMenu() {
       const nav = document.getElementById('navActions');
       const menuBtn = document.querySelector('.menu-btn');

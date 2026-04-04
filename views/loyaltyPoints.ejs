@@ -321,27 +321,7 @@
 <body>
     <!-- Top Navbar -->
 
-    <nav class="top-nav">
-        <a class="nav-brand" href="/">
-            <img src="/images/logo.jpeg" alt="Root Millers Logo">
-            <span>Root Millers</span>
-        </a>
-        <div class="menu-btn d-lg-none" onclick="toggleMenu()">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-        <div class="nav-actions" id="navActions">
-            <a href="/" class="text-white text-decoration-none mx-3">Home</a>
-            <a href="/team" class="text-white text-decoration-none mx-3">Our Team</a>
-            <a href="/contact" class="text-white text-decoration-none mx-3">Contact</a>
-            <a href="/loyalty-points" class="text-white text-decoration-none mx-3">Loyalty points</a>
-            <a href="/raffle-tickets" class="text-white text-decoration-none mx-3">🎟️ Raffle Tickets</a>
-            <% if (locals.user) { %>
-                <a href="/logout" style="color: var(--red); border: 1px solid var(--red); padding: 5px 15px; border-radius: 50px; margin-left: 20px; text-decoration: none;">Logout</a>
-            <% } %>
-        </div>
-    </nav>
+    <%- include('partials/userNavbar') %>
 
     <div class="main-content">
         <h1 class="loyalty-title">Join the Root Loyalty Club</h1>
@@ -431,26 +411,6 @@
         <p>&copy; 2026 Root Millers. All rights reserved.</p>
     </footer>
 
-    <script>
-        function toggleMenu() {
-            const nav = document.getElementById('navActions');
-            const menuBtn = document.querySelector('.menu-btn');
-            nav.classList.toggle('active');
-
-            const spans = menuBtn.querySelectorAll('span');
-            if (nav.classList.contains('active')) {
-                spans[0].style.transform = 'rotate(45deg) translate(6px, 6px)';
-                spans[1].style.opacity = '0';
-                spans[2].style.transform = 'rotate(-45deg) translate(6px, -7px)';
-            } else {
-                spans[0].style.transform = 'none';
-                spans[1].style.opacity = '1';
-                spans[2].style.transform = 'none';
-            }
-        }
-
-
-    </script>
 </body>
 
 </html>

@@ -54,10 +54,10 @@ const saveToGoogleSheet = async (data) => {
 
     const response = await sheets.spreadsheets.values.append({
       spreadsheetId: process.env.GOOGLE_SPREADSHEET_ID,
-      range: "Sheet1!A:C",
+      range: "Sheet1!A:D",
       valueInputOption: "USER_ENTERED",
       requestBody: {
-        values: [[data.name, data.phone, data.postcode]],
+        values: [[data.name, data.email, data.phone, data.postcode]],
       },
     });
 
@@ -94,9 +94,10 @@ const transporter = nodemailer.createTransport({
   const mailOptions = {
       from: process.env.EMAIL_USER,   // ✅ use env
   to: process.env.EMAIL_USER,
-    subject: "New Form Submission",
+    subject: "New Lead Submission",
     text: `
       Name: ${data.name}
+      Email: ${data.email}
       Phone: ${data.phone}
       Postcode: ${data.postcode}
     `,
@@ -106,10 +107,10 @@ const transporter = nodemailer.createTransport({
 };
 
 // spreadsheetId moved to .env
-// 📌 Main Service (Used for processing claims)
+// 📌 Main Service (Used for processing leads and claims)
 exports.processForm = async (data) => {
-  // 🔍 check first
-  let user = await User.findOne({ phone: data.phone });
+  // 🔍 check first by both phone and email
+  let user = await User.findOne({ $or: [{ phone: data.phone }, { email: data.email }] });
 
   if (!user) {
     // Doesn't exist? Create new one
@@ -117,6 +118,7 @@ exports.processForm = async (data) => {
   } else {
     // Exists? Update current record (don't create duplicate)
     user.name = data.name;
+    user.email = data.email || user.email;
     user.postcode = data.postcode;
     await user.save();
   }

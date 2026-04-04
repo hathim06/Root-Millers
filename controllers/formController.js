@@ -1,31 +1,34 @@
 const formService = require("../services/formService");
 const Image = require("../models/image");
-const Account = require("../models/account");
+const User = require("../models/user");
 const SiteSettings = require("../models/settings");
 const Winner = require("../models/winner");
 const Contact = require("../models/contact");
-const bcrypt = require("bcryptjs");
-const crypto = require("crypto");
 const nodemailer = require("nodemailer");
 exports.landing = async (req, res) => {
   try {
-    const images = await Image.find({ section: "hero", isDeleted: { $ne: true } }).sort({ order: 1 });
+    const heroImages = await Image.find({ section: "hero", isDeleted: { $ne: true } }).sort({ order: 1 });
     const winners = await Winner.find({ isApproved: true }).sort({ createdAt: -1 });
     let settings = await SiteSettings.findOne();
     if (!settings) settings = await SiteSettings.create({});
-    res.render("landing", { heroImages: images, winners, settings });
+    
+    // Pass error/success from query params if they exist
+    const error = req.query.error || null;
+    const success = req.query.success || null;
+
+    res.render("landing", { heroImages, winners, settings, error, success });
   } catch (error) {
-    res.render("landing", { heroImages: [], winners: [], settings: {} });
+    res.render("landing", { heroImages: [], winners: [], settings: {}, error: null, success: null });
   }
 };
 
 // ✅ Show registration form
 exports.getForm = (req, res) => {
-  if (req.session && (req.session.userId || req.session.userPhone)) {
-    console.log("Logged-in user tried to access /form - Redirecting to Home");
+  if (req.session && req.session.userId) {
     return res.redirect("/");
   }
-  res.render("form");
+  const error = req.query.error || null;
+  res.render("form", { error });
 };
 
 // ✅ Show claim form
@@ -38,14 +41,13 @@ exports.submitClaim = async (req, res) => {
   try {
     const data = req.body;
     
-    // Find the account who is logged in
-    const account = await Account.findById(req.session.userId);
-    if (!account) {
-        return res.redirect("/login");
+    // Find the user who is logged in (session holds the User ID)
+    const user = await User.findById(req.session.userId);
+    if (!user) {
+        return res.redirect("/");
     }
 
     // Process using formService to create/check the User model
-    // The user model contains Name, Phone, Postcode.
     await formService.processForm(data);
 
     // success → redirect back with success param for browser alert
@@ -59,235 +61,54 @@ exports.submitClaim = async (req, res) => {
   }
 };
 
-// ✅ Show login form
-exports.getLogin = (req, res) => {
-  if (req.session && (req.session.userId || req.session.userPhone)) {
-    console.log("Logged-in user tried to access /login - Redirecting to Home");
-    return res.redirect("/");
-  }
-  
-  const signupSuccess = req.query.signup === 'success';
-  res.render("login", { 
-    error: null, 
-    success: signupSuccess ? "✅ Account created successfully! Please login below." : null 
-  });
-};
-
-// ✅ Process login
-exports.postLogin = async (req, res) => {
-  try {
-    const { email, password } = req.body;
-    let account = await Account.findOne({ email: email });
-    
-    if (!account) {
-      return res.render("login", {
-        error: "❌ Email not found. Please sign up first."
-      });
-    }
-
-    // Email domain validation (Gmail only)
-    if (!email.toLowerCase().endsWith("@gmail.com")) {
-      return res.render("login", {
-        error: "❌ For security reasons, only @gmail.com addresses are allowed."
-      });
-    }
-
-    if (!account.isActive) {
-      return res.render("login", {
-        error: "❌ Your account has been disabled. Please contact support."
-      });
-    }
-
-    if (account.password) {
-        const isMatch = await bcrypt.compare(password, account.password);
-        if (!isMatch) {
-            return res.render("login", { error: "❌ Incorrect password." });
-        }
-    }
-
-    req.session.userId = account._id; // Updated to use User ID
-    res.redirect("/");
-  } catch (error) {
-    res.render("login", {
-      error: "An error occurred completing your login."
-    });
-  }
-};
-
-// ✅ Submit form with validation (Now handles Email/Password Signup)
+// ✅ Submit form with lead capture (No password, simple Join)
 exports.submitForm = async (req, res) => {
   try {
-    const { name, email, password, rePassword } = req.body;
+    const { name, email, phone, postcode } = req.body;
 
-    if (!name || !email || !password || !rePassword) {
-      return res.render("form", { error: "❌ All fields are required." });
+    // 🛑 Simple Validations
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRegex = /^\+?[\d\s-]{7,15}$/; // More global: allows +, spaces, dashes, and 7-15 digits
+
+    if (!emailRegex.test(email)) {
+      return res.redirect("/form?error=❌ Please enter a valid email address.");
+    }
+    if (!phone || !phoneRegex.test(phone)) {
+      return res.redirect("/form?error=❌ Please enter a valid mobile number.");
+    }
+    if (!postcode || postcode.trim().length === 0) {
+      return res.redirect("/form?error=❌ Please enter a valid postcode.");
     }
 
-    if (password.length < 6) {
-      return res.render("form", { error: "❌ Password must be at least 6 characters long." });
-    }
+    // Check if user already exists by phone or email
+    let user = await User.findOne({ $or: [{ phone: phone }, { email: email }] });
 
-    // Check if passwords match
-    if (password !== rePassword) {
-      return res.render("form", {
-        error: "❌ Passwords do not match. Please try again."
+    if (user) {
+      // Update existing user details
+      user.name = name;
+      user.email = email;
+      user.postcode = postcode;
+      await user.save();
+    } else {
+      // Create new user
+      user = await User.create({
+        name,
+        email,
+        phone,
+        postcode
       });
     }
 
-    // Strict Email Domain Check
-    if (!email.toLowerCase().endsWith("@gmail.com")) {
-      return res.render("form", {
-        error: "❌ Email must be a @gmail.com address."
-      });
-    }
+    // ✅ Sync with Google Sheets & Email via formService
+    await formService.processForm({ name, email, phone, postcode });
 
-    // Strict Password Complexity Check
-    // At least 8 chars, 1 uppercase, 1 number, 1 special char
-    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
-    if (!passwordRegex.test(password)) {
-      return res.render("form", {
-        error: "❌ Password must be at least 8 characters long and include an uppercase letter, a number, and a special character."
-      });
-    }
-
-    // Robust Duplicate Check - Strict blocking
-    const existingAccount = await Account.findOne({ email: email });
-    if (existingAccount) {
-      return res.render("form", {
-        error: "❌ This email is already registered. Please login."
-      });
-    }
-
-    const hashedPassword = await bcrypt.hash(password, 10);
-
-    // Create the new account with auth credentials
-    const newAccount = await Account.create({
-        username: name,
-        email: email,
-        password: hashedPassword
-    });
-
-    // success → go to login with success message
-    res.redirect("/login?signup=success");
+    // ✅ ESTABLISH SESSION
+    req.session.userId = user._id;
+    res.redirect("/");
 
   } catch (error) {
-    console.log("Error:", error.message);
-    res.render("form", {
-      error: error.message || "An error occurred during signup ❌"
-    });
-  }
-};
-
-// 🔹 Forgot Password Flow
-exports.getForgotPassword = (req, res) => {
-  res.render("forgotPassword", { error: null, success: null });
-};
-
-exports.postForgotPassword = async (req, res) => {
-  try {
-    const { email } = req.body;
-    
-    if (!email.toLowerCase().endsWith("@gmail.com")) {
-        return res.render("forgotPassword", { error: "❌ Please enter a valid @gmail.com address.", success: null });
-    }
-
-    const account = await Account.findOne({ email });
-    if (!account) {
-      return res.render("forgotPassword", { error: "❌ No account found with that email address.", success: null });
-    }
-
-    // Generate random token
-    const token = crypto.randomBytes(20).toString('hex');
-    account.resetPasswordToken = token;
-    account.resetPasswordExpires = Date.now() + 3600000; // 1 hour
-    await account.save();
-
-    // Send the email
-    const transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
-      }
-    });
-
-    const resetUrl = `http://${req.headers.host}/reset-password/${token}`;
-    
-    await transporter.sendMail({
-      to: account.email,
-      from: '"Root Millers Security" <' + process.env.EMAIL_USER + '>',
-      subject: 'Password Reset Request — Root Millers',
-      html: `
-        <div style="font-family: Outfit, sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
-          <h2 style="color: #ff4d4d;">Password Reset Request</h2>
-          <p>You are receiving this because you (or someone else) have requested the reset of the password for your Root Millers account.</p>
-          <p>Please click on the following button to complete the process:</p>
-          <a href="${resetUrl}" style="display: inline-block; padding: 15px 30px; background-color: #ff4d4d; color: white; text-decoration: none; border-radius: 10px; font-weight: bold; margin: 20px 0;">Reset Password</a>
-          <p>If you did not request this, please ignore this email and your password will remain unchanged.</p>
-          <hr style="border: 0; border-top: 1px solid #eee; margin: 30px 0;">
-          <p style="font-size: 12px; color: #999;">This link will expire in 1 hour.</p>
-        </div>
-      `
-    });
-
-    res.render("forgotPassword", { error: null, success: "✅ Reset link sent! Please check your email (and spam folder)." });
-  } catch (error) {
-    console.error("Forgot password error:", error);
-    res.render("forgotPassword", { error: "An error occurred. Please try again.", success: null });
-  }
-};
-
-exports.getResetPassword = async (req, res) => {
-  try {
-    const account = await Account.findOne({
-      resetPasswordToken: req.params.token,
-      resetPasswordExpires: { $gt: Date.now() }
-    });
-    
-    if (!account) {
-      return res.render("forgotPassword", { error: "❌ Password reset token is invalid or has expired.", success: null });
-    }
-    
-    res.render("resetPassword", { token: req.params.token, error: null });
-  } catch (error) {
-    res.redirect("/forgot-password");
-  }
-};
-
-exports.postResetPassword = async (req, res) => {
-  try {
-    const { password, rePassword } = req.body;
-    
-    if (password !== rePassword) {
-      return res.render("resetPassword", { token: req.params.token, error: "❌ Passwords do not match." });
-    }
-
-    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
-    if (!passwordRegex.test(password)) {
-      return res.render("resetPassword", {
-        token: req.params.token,
-        error: "❌ Password must be at least 8 chars long with uppercase, number, and special char."
-      });
-    }
-
-    const account = await Account.findOne({
-      resetPasswordToken: req.params.token,
-      resetPasswordExpires: { $gt: Date.now() }
-    });
-
-    if (!account) {
-      return res.render("forgotPassword", { error: "❌ Token invalid or expired.", success: null });
-    }
-
-    account.password = await bcrypt.hash(password, 10);
-    account.resetPasswordToken = undefined;
-    account.resetPasswordExpires = undefined;
-    await account.save();
-
-    res.render("login", { success: "✅ Password reset successful! You can now log in.", error: null });
-  } catch (error) {
-    console.error("Reset password error:", error);
-    res.render("resetPassword", { token: req.params.token, error: "An error occurred." });
+    console.log("Signup Error:", error.message);
+    res.redirect(`/form?error=${encodeURIComponent(error.message || "An error occurred during submission ❌")}`);
   }
 };
 
@@ -584,4 +405,14 @@ exports.postSubmitWinner = async (req, res) => {
     console.error("Winner submission error:", error);
     res.redirect("/winners/submit?success=false");
   }
+};
+
+// ✅ Logout
+exports.logout = (req, res) => {
+  req.session.destroy((err) => {
+    if (err) {
+      console.error("Logout Error:", err);
+    }
+    res.redirect("/"); // Go back to root (which shows landing page when logged out)
+  });
 };

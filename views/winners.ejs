@@ -284,31 +284,7 @@
 
 <body>
 
-  <!-- 🔹 Navbar -->
-  <nav class="navbar sticky-top">
-    <div class="container d-flex justify-content-between align-items-center">
-      <a href="/" class="nav-brand d-flex align-items-center text-decoration-none">
-        <img src="/images/logo.jpeg" alt="Logo" style="width: auto; height: 45px; border-radius: 6px; background: #ffffff; padding: 0; object-fit: contain; border: none; box-shadow: none;">
-        <span class="ms-2 fw-bold text-white">Root Millers</span>
-      </a>
-      <div class="menu-btn d-lg-none" onclick="toggleMenu()">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-      <div class="nav-links" id="navLinks">
-        <a href="/">Home</a>
-        <a href="/team">Our Team</a>
-        <a href="/contact">Contact</a>
-        <a href="/loyalty-points">Loyalty points</a>
-        <a href="/raffle-tickets">Raffle Tickets</a>
-        <a href="/winners/submit" class="btn btn-outline-light rounded-pill px-4 fw-bold">Share Story</a>
-        <% if (locals.user) { %>
-          <a href="/logout" style="color: var(--primary-red); border: 1px solid var(--primary-red); padding: 5px 15px; border-radius: 50px; margin-left: 20px; text-decoration: none;">Logout</a>
-        <% } %>
-      </div>
-    </div>
-  </nav>
+  <%- include('partials/userNavbar') %>
 
   <!-- 🔹 Hero -->
   <section class="winners-hero">
@@ -434,24 +410,6 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    function toggleMenu() {
-      const nav = document.getElementById('navLinks');
-      const menuBtn = document.querySelector('.menu-btn');
-      nav.classList.toggle('active');
-
-      const spans = menuBtn.querySelectorAll('span');
-      if (nav.classList.contains('active')) {
-        spans[0].style.transform = 'rotate(45deg) translate(6px, 6px)';
-        spans[1].style.opacity = '0';
-        spans[2].style.transform = 'rotate(-45deg) translate(6px, -7px)';
-      } else {
-        spans[0].style.transform = 'none';
-        spans[1].style.opacity = '1';
-        spans[2].style.transform = 'none';
-      }
-    }
-  </script>
 </body>
 
 </html>

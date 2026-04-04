@@ -3,6 +3,7 @@ const express = require("express");
 const path = require("path");
 const nocache = require("nocache");
 const session = require("express-session");
+const MongoStore = require("connect-mongo").default;
 const morgan = require("morgan");
 const app = express();
 
@@ -29,26 +30,34 @@ app.use(
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
+    store: MongoStore.create({
+      mongoUrl: process.env.MONGODB_URI,
+      ttl: 365 * 24 * 60 * 60 // 1 year session TTL in database
+    }),
     cookie: {
-      secure: false, // IMPORTANT (since no HTTPS locally)
+      secure: false, // Set to true if using HTTPS
       httpOnly: true,
-      maxAge: 30 * 24 * 60 * 60 * 1000 // 30 days persistent login
+      maxAge: 365 * 24 * 60 * 60 * 1000 // 1 year cookie persistence
     },
   })
 );
 app.set("trust proxy", 1);
-require("./config/passport");
-const passport = require("passport");
+const User = require("./models/user");
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
-app.use(passport.initialize());
-app.use(passport.session());
-
-app.use((req, res, next) => {
-  res.locals.user = req.user || req.session.userId || req.session.userPhone || null;
+app.use(async (req, res, next) => {
+  if (req.session.userId) {
+    try {
+      res.locals.user = await User.findById(req.session.userId);
+    } catch (err) {
+      res.locals.user = null;
+    }
+  } else {
+    res.locals.user = null;
+  }
   next();
 });
 

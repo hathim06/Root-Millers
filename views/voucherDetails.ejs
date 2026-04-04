@@ -428,29 +428,7 @@
 
 <body>
   <!-- 🔹 Navbar -->
-  <nav class="navbar">
-    <a class="nav-brand" href="/">
-      <img src="/images/logo.jpeg" alt="Logo">
-      <span>Root Millers</span>
-    </a>
-
-    <div class="menu-btn d-lg-none" onclick="toggleMenu()">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-
-    <div class="nav-links" id="navLinks">
-      <a href="/">Home</a>
-      <a href="/team">Our Team</a>
-      <a href="/contact">Contact</a>
-      <a href="/loyalty-points">Loyalty points</a>
-      <a href="/raffle-tickets">🎟️ Raffle Tickets</a>
-      <% if (locals.user) { %>
-        <a href="/logout" style="color: var(--primary-red); border: 1px solid var(--primary-red); padding: 5px 15px; border-radius: 50px; margin-left: 20px; text-decoration: none;">Logout</a>
-      <% } %>
-    </div>
-  </nav>
+  <%- include('partials/userNavbar') %>
 
   <div class="main-wrapper">
     <div class="container">
@@ -532,21 +510,6 @@
     </div>
   </div>
 
-  <script>
-    function toggleMenu() {
-      const nav = document.getElementById('navLinks');
-      nav.classList.toggle('active');
-      const spans = document.querySelectorAll('.menu-btn span');
-      if (nav.classList.contains('active')) {
-        spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
-        spans[1].style.opacity = '0';
-        spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
-      } else {
-        spans.forEach(s => s.style.transform = 'none');
-        spans[1].style.opacity = '1';
-      }
-    }
-  </script>
 </body>
 
 </html>

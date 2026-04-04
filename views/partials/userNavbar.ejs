@@ -1,0 +1,44 @@
+<!-- 🔹 Shared User Navbar Partial -->
+<nav class="navbar">
+  <a class="logo-section text-decoration-none" href="/">
+    <img src="/images/logo.jpeg" alt="Logo">
+    <span>Root Millers</span>
+  </a>
+  <div class="menu-btn" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="nav-links" id="navLinks">
+    <a href="/">Home</a>
+    <a href="/team">Our Team</a>
+    <a href="/contact">Contact</a>
+    <a href="/loyalty-points">Loyalty points</a>
+    <a href="/raffle-tickets">Raffle Tickets</a>
+    
+    <% if (locals.user) { %>
+      <a href="/logout" class="logout-btn ms-lg-3" style="color: var(--primary-red); border: 1px solid rgba(255, 77, 77, 0.3); padding: 5px 15px; border-radius: 10px;">Logout</a>
+    <% } else { %>
+      <a href="/form" class="login-btn ms-lg-3" style="color: #4CAF50; border: 1px solid rgba(76, 175, 80, 0.3); padding: 5px 15px; border-radius: 10px;">Join / Login</a>
+    <% } %>
+  </div>
+</nav>
+
+<script>
+  function toggleMenu() {
+    const nav = document.getElementById('navLinks');
+    const menuBtn = document.querySelector('.menu-btn');
+    nav.classList.toggle('active');
+    const spans = menuBtn.querySelectorAll('span');
+    
+    if (nav.classList.contains('active')) {
+      spans[0].style.transform = 'rotate(45deg) translate(6px, 6px)';
+      spans[1].style.opacity = '0';
+      spans[2].style.transform = 'rotate(-45deg) translate(6px, -7px)';
+    } else {
+      spans[0].style.transform = 'none';
+      spans[1].style.opacity = '1';
+      spans[2].style.transform = 'none';
+    }
+  }
+</script>
