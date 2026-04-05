@@ -560,27 +560,84 @@
 
     }
 
-    @media (max-width: 576px) {
-      .nav-links {
-        width: 100%;
-      }
+    /* ⏳ Countdown Styles */
+    .fest-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 24px;
+      margin: 25px 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 50px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(5px);
+    }
 
-      .hero-text h1 {
-        font-size: 2rem;
-      }
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      background: #4de661;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(77, 230, 97, 0.6);
+      animation: status-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
 
-      .trending-highlight {
-        font-size: 2.2rem;
-      }
+    @keyframes status-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.1); }
+    }
 
-      .hero-img {
-        height: 260px;
-      }
+    .status-text {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      color: rgba(255, 255, 255, 0.95);
+      text-transform: uppercase;
+    }
 
-      .hero-section {
-        padding: 0 15px 40px;
-        /* Reduced top padding significantly */
-      }
+    .countdown-container {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .countdown-tile {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      border-radius: 15px;
+      min-width: 80px;
+      text-align: center;
+    }
+
+    .countdown-num {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary-red);
+    }
+
+    .countdown-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Professional Logo Global Style */
+    img[src*="logo.jpeg"] {
+      width: 50px !important;
+      height: 50px !important;
+      max-height: 50px !important;
+      border-radius: 12px !important;
+      background: #ffffff !important;
+      padding: 0 !important;
+      object-fit: cover !important;
+      border: 2px solid #ffffff !important;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15) !important;
+      outline: none !important;
+      clip-path: inset(1px) !important;
     }
 
     /* 🔹 Lightbox */
@@ -678,6 +735,33 @@
           style="max-width: 550px; color: rgba(255,255,255,0.7); font-family: 'Playwrite IE', cursive; line-height: 1.4;">
           a warm welcome to you & your family!
         </p>
+
+        <!-- ⏳ Countdown Section -->
+        <div class="fest-status">
+          <span class="status-dot"></span>
+          <div class="status-text">
+            <span id="festProgress">1/50</span>
+          </div>
+        </div>
+
+        <div class="countdown-container">
+          <div class="countdown-tile">
+            <span class="countdown-num" id="daysLeft">00</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <div class="countdown-tile">
+            <span class="countdown-num" id="hoursLeft">00</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <div class="countdown-tile">
+            <span class="countdown-num" id="minsLeft">00</span>
+            <span class="countdown-label">Mins</span>
+          </div>
+          <div class="countdown-tile">
+            <span class="countdown-num" id="secsLeft">00</span>
+            <span class="countdown-label">Secs</span>
+          </div>
+        </div>
         <div class="hero-btns-wrap mt-4">
           <a href="/claim" class="btn btn-lg px-5 py-3 fs-5 fw-bold hero-btn"
             style="background:var(--primary-red); color:white; border-radius:15px; box-shadow:0 10px 30px rgba(255,77,77,0.3)">Win
@@ -1088,14 +1172,15 @@
           <h2 class="fw-bold mb-4">Root Millers</h2>
           <div class="nav-links justify-content-center mb-4">
             <div class="footer-socials mb-4">
-              <a href="<%= settings.facebook %>" target="_blank"
-                class="text-white mx-2 fs-4 opacity-75 hover-opacity-100"><i class="bi bi-facebook"></i></a>
-              <a href="<%= settings.instagram %>" target="_blank"
-                class="text-white mx-2 fs-4 opacity-75 hover-opacity-100"><i class="bi bi-instagram"></i></a>
-              <a href="<%= settings.twitter %>" target="_blank"
-                class="text-white mx-2 fs-4 opacity-75 hover-opacity-100"><i class="bi bi-twitter-x"></i></a>
-              <a href="<%= settings.linkedin %>" target="_blank"
-                class="text-white mx-2 fs-4 opacity-75 hover-opacity-100"><i class="bi bi-linkedin"></i></a>
+              <% if (settings.facebook && settings.facebook !== '#' && settings.facebook.trim() !== '') { %>
+                <a href="<%= settings.facebook %>" target="_blank" class="text-white mx-2 fs-4 opacity-75 hover-opacity-100" title="Facebook"><i class="bi bi-facebook"></i></a>
+              <% } %>
+              <% if (settings.instagram && settings.instagram !== '#' && settings.instagram.trim() !== '') { %>
+                <a href="<%= settings.instagram %>" target="_blank" class="text-white mx-2 fs-4 opacity-75 hover-opacity-100" title="Instagram"><i class="bi bi-instagram"></i></a>
+              <% } %>
+              <% if (settings.twitter && settings.twitter !== '#' && settings.twitter.trim() !== '') { %>
+                <a href="<%= settings.twitter %>" target="_blank" class="text-white mx-2 fs-4 opacity-75 hover-opacity-100" title="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
+              <% } %>
             </div>
             <p class="text-secondary">&copy; 2026 Root Millers. All rights reserved.</p>
           </div>
@@ -1110,6 +1195,70 @@
       <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
       <script>
+        // 🗓️ Countdown Configuration (Strictly UK Time)
+        const TOTAL_DAYS = 50;
+
+        // Helper to get current time in London regardless of user's local timezone
+        function getLondonTime() {
+          const now = new Date();
+          const formatter = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'Europe/London',
+            year: 'numeric', month: 'numeric', day: 'numeric',
+            hour: 'numeric', minute: 'numeric', second: 'numeric',
+            hour12: false
+          });
+
+          const parts = {};
+          formatter.formatToParts(now).forEach(({ type, value }) => parts[type] = value);
+
+          return new Date(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
+        }
+
+        // Define Start as Midnight in London on April 3rd
+        const FEST_START_DATE = new Date(2026, 3, 3, 0, 0, 0); // Month is 0-indexed (3 = April)
+        const TARGET_DATE = new Date(FEST_START_DATE.getTime() + (TOTAL_DAYS * 24 * 60 * 60 * 1000));
+
+        function updateCountdown() {
+          const now = getLondonTime();
+          const diff = TARGET_DATE - now;
+
+          if (diff <= 0) {
+            const progressEl = document.getElementById('festProgress');
+            if (progressEl) progressEl.innerText = "Finished";
+            document.getElementById('daysLeft').innerText = "00";
+            document.getElementById('hoursLeft').innerText = "00";
+            document.getElementById('minsLeft').innerText = "00";
+            document.getElementById('secsLeft').innerText = "00";
+            return;
+          }
+
+          // 🔢 Calculate Time
+          const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+          const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+          // 📈 Calculate Current Day in London
+          const msSinceStart = now - FEST_START_DATE;
+          const currentDay = Math.floor(msSinceStart / (1000 * 60 * 60 * 24)) + 1;
+          
+          // 🚀 Update UI
+          const progressEl = document.getElementById('festProgress');
+          if (progressEl) {
+            // Formatting as Day X of Y/50 as requested (e.g. Day 3 of 47/50)
+            progressEl.innerText = `Day ${currentDay} of ${d}/${TOTAL_DAYS}`;
+          }
+          
+          document.getElementById('daysLeft').innerText = d.toString().padStart(2, '0');
+          document.getElementById('hoursLeft').innerText = h.toString().padStart(2, '0');
+          document.getElementById('minsLeft').innerText = m.toString().padStart(2, '0');
+          document.getElementById('secsLeft').innerText = s.toString().padStart(2, '0');
+        }
+
+        // Synchronized Loop
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
         function openLightbox(src) {
           const overlay = document.getElementById('lightboxOverlay');
           const img = document.getElementById('lightboxImg');

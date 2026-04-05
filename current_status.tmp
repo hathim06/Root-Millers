@@ -1,0 +1,14 @@
+﻿ M controllers/formController.js
+ M views/contact.ejs
+ M views/form.ejs
+ M views/loyaltyPoints.ejs
+ M views/raffleTickets.ejs
+ M views/team.ejs
+ M views/userHome.ejs
+ M views/voucherDetails.ejs
+ M views/winners.ejs
+?? current_status.tmp
+?? public/css/
+?? views/partials/backgroundOrbs.ejs
+?? views/partials/userFooter.ejs
+?? yesterday_userHome.ejs.tmp

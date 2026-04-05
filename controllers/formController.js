@@ -233,10 +233,12 @@ const TeamMember = require('../models/teamMember');
 exports.getTeam = async (req, res) => {
   try {
     const members = await TeamMember.find().sort({ order: 1, createdAt: 1 });
-    res.render('team', { members });
+    let settings = await SiteSettings.findOne();
+    if (!settings) settings = await SiteSettings.create({});
+    res.render('team', { members, settings });
   } catch (error) {
     console.error('Team page error:', error);
-    res.render('team', { members: [] });
+    res.render('team', { members: [], settings: {} });
   }
 };
 
@@ -246,10 +248,14 @@ exports.getRaffleTickets = async (req, res) => {
     const raffleEntry = await Image.findOne({ section: 'raffle', isDeleted: { $ne: true } });
     const raffleImage = raffleEntry ? raffleEntry.filename : null;
     const rd = (raffleEntry && raffleEntry.raffleData) ? raffleEntry.raffleData : {};
-    res.render('raffleTickets', { raffleImage, rd });
+    
+    let settings = await SiteSettings.findOne();
+    if (!settings) settings = await SiteSettings.create({});
+    
+    res.render('raffleTickets', { raffleImage, rd, settings });
   } catch (error) {
     console.error('Raffle tickets error:', error);
-    res.render('raffleTickets', { raffleImage: null, rd: {} });
+    res.render('raffleTickets', { raffleImage: null, rd: {}, settings: {} });
   }
 };
 //  Voucher Details (How to Claim)
@@ -348,7 +354,10 @@ exports.getVoucherDetails = async (req, res) => {
       };
     }
 
-    res.render('voucherDetails', { details, type });
+    let settings = await SiteSettings.findOne();
+    if (!settings) settings = await SiteSettings.create({});
+
+    res.render('voucherDetails', { details, type, settings });
   } catch (error) {
     console.error("Voucher details error:", error);
     res.redirect("/");

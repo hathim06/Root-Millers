@@ -1,0 +1,31 @@
+<!-- 🔹 Atmospheric Background Orbs Partial -->
+<div class="orb-container">
+  <div class="orb orb-primary"></div>
+  <div class="orb orb-secondary"></div>
+  <div class="orb orb-tertiary"></div>
+</div>
+
+<script>
+  /**
+   * Intersection Observer for Reveal Animations
+   * Makes page elements fade and slide into view as the user scrolls.
+   */
+  const revealCallback = (entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        // observer.unobserve(entry.target); // Optional: if you only want it to reveal once
+      }
+    });
+  };
+
+  const revealObserver = new IntersectionObserver(revealCallback, {
+    threshold: 0.1, // Trigger when 10% of element is visible
+    rootMargin: '0px 0px -50px 0px' // Slightly offset bottom for better flow
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const reveals = document.querySelectorAll('.reveal');
+    reveals.forEach(el => revealObserver.observe(el));
+  });
+</script>
