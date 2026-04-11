@@ -29,8 +29,8 @@
             position: relative;
         }
 
-        /* Navbar styles to match landing.ejs */
-        .top-nav {
+        /* Navbar styles to match shared partial */
+        .navbar {
             padding: 18px 60px;
             display: flex;
             justify-content: space-between;
@@ -39,8 +39,9 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.06);
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 1000;
         }
+
 
         .logo-section {
             display: flex;
@@ -64,15 +65,26 @@
             letter-spacing: -0.3px;
         }
 
-        .nav-actions {
+        .nav-links {
             display: flex;
             align-items: center;
             gap: 12px;
         }
 
-        .btn-nav-primary {
+        .nav-links a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: white; }
+        .nav-links a.active { color: var(--red); }
+
+        .btn-nav-primary, .logout-btn, .login-btn {
             background: linear-gradient(135deg, var(--red), var(--orange));
-            color: white;
+            color: white !important;
             padding: 10px 26px;
             border-radius: 50px;
             font-weight: 600;
@@ -80,13 +92,16 @@
             text-decoration: none;
             transition: 0.3s;
             box-shadow: 0 8px 20px rgba(255, 77, 77, 0.3);
+            border: none !important;
+            margin-left: 20px;
         }
 
-        .btn-nav-primary:hover {
-            color: white;
+        .btn-nav-primary:hover, .logout-btn:hover, .login-btn:hover {
+            color: white !important;
             transform: translateY(-2px);
             box-shadow: 0 12px 28px rgba(255, 77, 77, 0.45);
         }
+
 
         .menu-btn {
             display: none;
@@ -250,9 +265,10 @@
                 display: flex;
             }
 
-            .top-nav {
+            .navbar {
                 padding: 14px 20px;
             }
+
 
             .steps-container {
                 flex-direction: column;
@@ -263,13 +279,14 @@
                 text-align: center;
             }
 
-            .nav-actions {
+            .nav-links {
                 position: fixed;
                 top: 0;
                 right: -100%;
                 width: 80%;
                 height: 100vh;
-                background: rgba(13, 13, 13, 1);
+                background: rgba(13, 13, 13, 0.98);
+                backdrop-filter: blur(30px);
                 display: flex;
                 flex-direction: column;
                 justify-content: center;
@@ -279,15 +296,17 @@
                 box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
             }
 
-            .nav-actions.active {
+            .nav-links.active {
                 right: 0;
             }
 
-            .nav-actions a {
+            .nav-links a {
                 display: block !important;
                 margin: 15px 0 !important;
-                font-size: 1.3rem;
+                font-size: 1.6rem;
+                margin-left: 0 !important;
             }
+
 
 
         }
